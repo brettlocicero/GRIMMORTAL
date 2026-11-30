@@ -82,7 +82,10 @@ public class EnemyAI : MonoBehaviour
         else if (tooFar)
             movement.MoveTo(targetPosition);
 
-        else if (!attack.AttacksWhileMoving)
+        else if (attack.AttacksWhileMoving)
+            movement.Strafe(targetPosition);
+
+        else
             movement.Stop();
 
         bool canAttackHere = !tooFar && (attack.AttacksWhileMoving || !tooClose);

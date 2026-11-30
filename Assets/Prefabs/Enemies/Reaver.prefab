@@ -1358,8 +1358,12 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5351491958640160067}
+  - component: {fileID: 5806459422623814206}
+  - component: {fileID: 7816483517489117248}
+  - component: {fileID: 8535636954161503590}
   - component: {fileID: 6246488238714430806}
   - component: {fileID: 4004058281091155579}
+  - component: {fileID: 3269839144628059593}
   m_Layer: 6
   m_Name: Reaver
   m_TagString: Enemy
@@ -1383,6 +1387,79 @@ Transform:
   - {fileID: 158443149055048855}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5806459422623814206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3419855779133920224}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4340328d31135074480626d6756528d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
+  movement: {fileID: 7816483517489117248}
+  attack: {fileID: 8535636954161503590}
+  maxHealth: 100
+  threat: 1
+  thinkInterval: 0.5
+  animator: {fileID: 4998154998878591481}
+  hitAnimationLength: 0.5
+  hitVFXParticles: []
+  hitSFX: {fileID: 0}
+  deathVFXPrefab: {fileID: 0}
+  deathSFX: {fileID: 0}
+  audioSource: {fileID: 4004058281091155579}
+--- !u!114 &7816483517489117248
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3419855779133920224}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb6e908be8f29fa41af6b4c6ee2cd476, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RigidbodyEnemyMovement
+  noiseFrequency: 0.5
+  radialNoiseWeight: 0.5
+  moveSpeed: 4
+  rotationSpeed: 50
+  stoppingDistance: 0.5
+  ignoreMovementRotation: 1
+  separationRadius: 1.5
+  separationWeight: 1
+  enemyLayerMask:
+    serializedVersion: 2
+    m_Bits: 64
+--- !u!114 &8535636954161503590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3419855779133920224}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c04c11cd93292b94693581a3d395c1ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RangedEnemyAttack
+  range: 20
+  minRange: 0
+  cooldown: 1
+  attacksWhileMoving: 1
+  audioSource: {fileID: 4004058281091155579}
+  attackSound: {fileID: 0}
+  enemy: {fileID: 5806459422623814206}
+  firePoint: {fileID: 5351491958640160067}
+  projectilePrefab: {fileID: 1835684278845660285, guid: b37917be1b15e4246893f650fd5cb8e9, type: 3}
+  damage: 10
+  projectileSpeed: 20
+  aimHeight: 1
+  fireTime: 0.35
+  duration: 0.8
 --- !u!136 &6246488238714430806
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1503,6 +1580,33 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!54 &3269839144628059593
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3419855779133920224}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &3432772051093507908
 GameObject:
   m_ObjectHideFlags: 0

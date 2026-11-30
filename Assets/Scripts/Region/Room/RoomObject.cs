@@ -67,7 +67,9 @@ public class RoomObject : MonoBehaviour
 
         if (prefab && Physics.Raycast(origin, Vector3.down, out RaycastHit hit, rayHeight * 2f, groundMask))
         {
-            EnemyAI enemy = Instantiate(prefab, hit.point, Quaternion.identity, transform);
+            Vector3 spawnPoint = hit.point;
+            spawnPoint.y += 3f;
+            EnemyAI enemy = Instantiate(prefab, spawnPoint, Quaternion.identity, transform);
             enemy.OnEnemyKilled += HandleEnemyKilled;
             alive++;
         }

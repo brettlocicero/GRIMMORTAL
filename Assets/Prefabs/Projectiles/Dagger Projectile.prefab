@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6627972850916981996}
+  - component: {fileID: 1835684278845660285}
   - component: {fileID: 2813844544016649897}
   - component: {fileID: 5936839674149098246}
   m_Layer: 0
@@ -34,6 +35,22 @@ Transform:
   - {fileID: 123829324330372942}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1835684278845660285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3138570833549853326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b87d140ffb2403b47ab44040c781eeec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
+  worldMask:
+    serializedVersion: 2
+    m_Bits: 0
+  lifetime: 5
 --- !u!96 &2813844544016649897
 TrailRenderer:
   serializedVersion: 4
@@ -60,7 +77,7 @@ TrailRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 602bde31e76c5a345b51bfa037d2d87e, type: 2}
+  - {fileID: 2100000, guid: 0212219455eabff448218d0a94b487e7, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -246,7 +263,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 602bde31e76c5a345b51bfa037d2d87e, type: 2}
+  - {fileID: 2100000, guid: 0212219455eabff448218d0a94b487e7, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
