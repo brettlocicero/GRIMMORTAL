@@ -1402,7 +1402,7 @@ MonoBehaviour:
   movement: {fileID: 7816483517489117248}
   attack: {fileID: 8535636954161503590}
   maxHealth: 100
-  threat: 1
+  threat: 3
   thinkInterval: 0.5
   animator: {fileID: 4998154998878591481}
   hitAnimationLength: 0.5

@@ -23,7 +23,7 @@ RenderSettings:
   m_AmbientSkyColor: {r: 0.4627451, g: 0.4627451, b: 0.4627451, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
-  m_AmbientIntensity: 0.75
+  m_AmbientIntensity: 0.88
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
   m_SkyboxMaterial: {fileID: 2100000, guid: b1de0e0e6f98b2d4aaff6d9b8c45b313, type: 2}
@@ -4887,9 +4887,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8802fb714e814347904a16c9784f8d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SigilInventory
-  startingSigils:
-  - {fileID: 11400000, guid: 4e770d6df5ac0ad4fb74f02ce44437ec, type: 2}
-  - {fileID: 11400000, guid: cf9eecd4f9dde724a8d3595ce315d38a, type: 2}
+  startingSigils: []
 --- !u!1 &2475091277439907357
 GameObject:
   m_ObjectHideFlags: 0
@@ -6213,8 +6211,8 @@ MonoBehaviour:
   cinemachineCam: {fileID: 2805067767460663181}
   audioSource: {fileID: 1849080657263785585}
   moveSpeed: 15
-  gravity: -60
-  jumpHeight: 4
+  gravity: -40
+  jumpHeight: 3
   airControl: 4
   dashSpeed: 100
   dashDuration: 0.2

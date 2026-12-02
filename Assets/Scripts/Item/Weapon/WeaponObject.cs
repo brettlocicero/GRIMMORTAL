@@ -112,7 +112,7 @@ public class WeaponObject : ItemObject
         cinemachineShake.ShakeCamera(attack.camShakeIntensity, attack.camShakeDuration, 0.5f, 80f);
         PlayAttackAudio();
 
-        // if (attack.projectile) LaunchProjectile(attack);
+        if (attack.projectile) LaunchProjectile(attack);
         if (attack.useHitbox) TriggerAttackHitbox(attack, weaponContext);
 
         inAttack = false;
@@ -147,13 +147,13 @@ public class WeaponObject : ItemObject
         state.speed = 1f;
     }
 
-    // void LaunchProjectile(Attack attack)
-    // {
-    //     PlayerProjectile projectile = Instantiate(attack.projectile, hitSpot.position, hitSpot.rotation);
+    void LaunchProjectile(Attack attack)
+    {
+        Rigidbody projectile = Instantiate(attack.projectile, hitSpot.position, hitSpot.rotation);
 
-    //     projectile.GetComponent<Rigidbody>().AddForce(cameraTransform.forward * attack.projectileForce, ForceMode.Impulse);
-    //     projectile.Init(attack);
-    // }
+        projectile.GetComponent<Rigidbody>().AddForce(cameraTransform.forward * attack.projectileForce, ForceMode.Impulse);
+        // projectile.Init(attack);
+    }
 
     void TriggerAttackHitbox(Attack attack, WeaponContext weaponContext)
     {
@@ -177,7 +177,6 @@ public class WeaponObject : ItemObject
 
     void DamageEnemies(Attack attack, WeaponContext weaponContext)
     {
-        // Runs before damage so OnHit Sigils can still modify it
         sigilInventory.Trigger(SigilTrigger.OnHit, weaponContext);
 
         List<EnemyAI> killedEnemies = new();
