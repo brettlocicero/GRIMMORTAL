@@ -13,6 +13,7 @@ public class RegionSO : ScriptableObject
 
     [Header("Ambience")]
     [SerializeField] Material skybox;
+    [SerializeField] Color ambientSkyColor;
     [SerializeField] Color fogColor;
     [SerializeField] Color sunColor;
 
@@ -45,5 +46,6 @@ public class RegionSO : ScriptableObject
         RenderSettings.skybox = skybox;
         RenderSettings.fogColor = fogColor;
         RenderSettings.sun.color = sunColor;
+        RenderSettings.ambientSkyColor = ambientSkyColor;
     }
 }

@@ -125,7 +125,7 @@ MonoBehaviour:
     m_Value: 160
   maxDistanceVolumetric:
     m_OverrideState: 1
-    m_Value: 250
+    m_Value: 500
   depthRatio:
     m_OverrideState: 0
     m_Value: 2
@@ -142,8 +142,8 @@ MonoBehaviour:
     m_OverrideState: 0
     m_Value: 0.2
   lightIntensity:
-    m_OverrideState: 0
-    m_Value: 1
+    m_OverrideState: 1
+    m_Value: 0.5
   densityInLight:
     m_OverrideState: 0
     m_Value: 1
