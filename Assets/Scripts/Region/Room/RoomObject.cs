@@ -11,18 +11,22 @@ public class RoomObject : MonoBehaviour
     [SerializeField] float spawnRadius = 25f;
     [SerializeField] LayerMask groundMask;
     [SerializeField] float rayHeight = 50f;
+    [SerializeField] float spawnInterval = 0.4f;
 
-    [Header("Ramp")]
-    [SerializeField] float startInterval = 3f;
-    [SerializeField] float minInterval = 0.4f;
+    [Header("Threat Budget")]
+    [SerializeField] float startBudget = 5f;
+    [SerializeField] float endBudget = 60f;
     [SerializeField] float rampDuration = 300f;
+    [SerializeField, Range(0f, 1f)] float refillThreshold = 0.4f;
     [SerializeField] float threatStepTime = 60f;
 
     Transform player;
     bool spawning;
+    bool refilling;
     float elapsed;
     float spawnTimer;
     int alive;
+    int aliveThreat;
 
     void Start()
     {
@@ -41,6 +45,7 @@ public class RoomObject : MonoBehaviour
         elapsed = 0f;
         spawnTimer = 0f;
         alive = 0;
+        aliveThreat = 0;
         spawning = true;
     }
 
@@ -49,43 +54,62 @@ public class RoomObject : MonoBehaviour
         elapsed += Time.deltaTime;
         spawnTimer += Time.deltaTime;
 
-        float interval = Mathf.Lerp(startInterval, minInterval, elapsed / rampDuration);
-
-        if (spawnTimer >= interval && alive < maxAlive)
+        if (spawnTimer >= spawnInterval)
         {
             spawnTimer = 0f;
-            Spawn();
+            TrySpawn();
         }
     }
 
-    void Spawn()
+    void TrySpawn()
     {
-        EnemyAI prefab = PickEnemy();
+        float budget = Mathf.Lerp(startBudget, endBudget, elapsed / rampDuration);
 
+        // Start a new wave once the player has cleared most of the threat
+        if (aliveThreat <= budget * refillThreshold)
+            refilling = true;
+
+        EnemyAI prefab = refilling && alive < maxAlive ? PickEnemy(budget) : null;
+
+        // Nothing fits anymore, so the wave is done
+        if (prefab)
+            Spawn(prefab);
+
+        else
+            refilling = false;
+    }
+
+    // Stronger enemies unlock as time passes, and only what fits the remaining budget is picked
+    EnemyAI PickEnemy(float budget)
+    {
+        int unlockedThreat = 1 + (int)(elapsed / threatStepTime);
+
+        EnemyAI[] options = enemyPrefabs
+            .Where(enemy => enemy.Threat <= unlockedThreat && aliveThreat + enemy.Threat <= budget)
+            .ToArray();
+
+        return options.Length > 0 ? options[Random.Range(0, options.Length)] : null;
+    }
+
+    void Spawn(EnemyAI prefab)
+    {
         Vector2 circle = Random.insideUnitCircle.normalized * spawnRadius;
         Vector3 origin = player.position + new Vector3(circle.x, rayHeight, circle.y);
 
-        if (prefab && Physics.Raycast(origin, Vector3.down, out RaycastHit hit, rayHeight * 2f, groundMask))
+        if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, rayHeight * 2f, groundMask))
         {
-            Vector3 spawnPoint = hit.point;
-            spawnPoint.y += 3f;
+            Vector3 spawnPoint = hit.point + Vector3.up * 3f;
             EnemyAI enemy = Instantiate(prefab, spawnPoint, Quaternion.identity, transform);
             enemy.OnEnemyKilled += HandleEnemyKilled;
+
             alive++;
+            aliveThreat += enemy.Threat;
         }
-    }
-
-    // Stronger enemies unlock as time passes
-    EnemyAI PickEnemy()
-    {
-        int maxThreat = 1 + (int)(elapsed / threatStepTime);
-        EnemyAI[] options = enemyPrefabs.Where(enemy => enemy.Threat <= maxThreat).ToArray();
-
-        return options.Length > 0 ? options[Random.Range(0, options.Length)] : null;
     }
 
     void HandleEnemyKilled(EnemyAI enemy)
     {
         alive--;
+        aliveThreat -= enemy.Threat;
     }
 }
