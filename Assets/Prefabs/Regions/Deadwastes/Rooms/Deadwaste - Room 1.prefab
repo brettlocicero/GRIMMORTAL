@@ -3981,7 +3981,7 @@ MonoBehaviour:
   startInterval: 1
   minInterval: 0.2
   rampDuration: 300
-  threatStepTime: 60
+  threatStepTime: 20
 --- !u!1 &3533294380882001528
 GameObject:
   m_ObjectHideFlags: 0

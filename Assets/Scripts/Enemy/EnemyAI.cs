@@ -21,12 +21,16 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] Animator animator;
     [SerializeField] float hitAnimationLength = 0.5f;
 
-    [Header("FX & Audio")]
+    [Header("VFX")]
     [SerializeField] ParticleSystem[] hitVFXParticles;
     [SerializeField] AudioClip hitSFX;
     [SerializeField] GameObject deathVFXPrefab;
     [SerializeField] AudioClip deathSFX;
     [SerializeField] AudioSource audioSource;
+
+    [Header("Appearance")]
+    [SerializeField] bool randomizeSelf = false;
+    [SerializeField] GameObject[] possibleRandomParts;
 
     PlayerState target;
     float currentHealth;
@@ -47,6 +51,7 @@ public class EnemyAI : MonoBehaviour
     void Start()
     {
         target = PlayerState.Instance;
+        RandomizeSelf();
     }
 
     void Update()
@@ -190,6 +195,21 @@ public class EnemyAI : MonoBehaviour
                 deathRb.AddForce(-transform.forward * 10f, ForceMode.Impulse);
 
             Destroy(deathFX, 10f);
+        }
+    }
+
+    void RandomizeSelf()
+    {
+        if (randomizeSelf)
+        {
+            transform.localScale *= UnityEngine.Random.Range(0.9f, 1.1f);
+            foreach (GameObject part in possibleRandomParts)
+            {
+                if (UnityEngine.Random.value <= 0.2f)
+                {
+                    part.SetActive(false);
+                }
+            }
         }
     }
 }

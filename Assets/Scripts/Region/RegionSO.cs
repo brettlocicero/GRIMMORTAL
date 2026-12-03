@@ -16,6 +16,7 @@ public class RegionSO : ScriptableObject
     [SerializeField] Color ambientSkyColor;
     [SerializeField] Color fogColor;
     [SerializeField] Color sunColor;
+    [SerializeField] AudioClip regionAmbience;
 
     public string RegionName => regionName;
     public int RoomCount => rooms.Length;
@@ -47,5 +48,8 @@ public class RegionSO : ScriptableObject
         RenderSettings.fogColor = fogColor;
         RenderSettings.sun.color = sunColor;
         RenderSettings.ambientSkyColor = ambientSkyColor;
+
+        if (regionAmbience)
+            EnvironmentalAudioManager.Instance.Play(regionAmbience);
     }
 }

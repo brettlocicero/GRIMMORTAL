@@ -15,6 +15,13 @@ public class SoulManager : MonoBehaviour
     [SerializeField] float noiseAmount = 1.5f;
     [SerializeField] float noiseFrequency = 3f;
 
+    AudioSource audioSource;
+
+    void Start()
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
+
     void OnEnable()
     {
         EnemyAI.OnAnyEnemyKilled += SpawnSoul;
@@ -52,6 +59,10 @@ public class SoulManager : MonoBehaviour
         {
             // Add player currency
             PlayerState.Instance.AddCurrency(10);
+            audioSource.Play();
+
+            // Get the cube mesh
+            soul.GetComponentInChildren<MeshRenderer>().enabled = false;
 
             Destroy(soul.gameObject, 2f);
         });

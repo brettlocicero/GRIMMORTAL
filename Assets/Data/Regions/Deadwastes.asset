@@ -57,3 +57,4 @@ MonoBehaviour:
   ambientSkyColor: {r: 0.412, g: 0.412, b: 0.412, a: 1}
   fogColor: {r: 0.16981131, g: 0.16981131, b: 0.16981131, a: 1}
   sunColor: {r: 0.624, g: 0.624, b: 0.624, a: 1}
+  regionAmbience: {fileID: 8300000, guid: 1c373a82be04ae7438198ad3005ebc8a, type: 3}
