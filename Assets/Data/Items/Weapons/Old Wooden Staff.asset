@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db9abdc6dd75dde49b1c2ec7b739bcdb, type: 3}
+  m_Name: Old Wooden Staff
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSO
+  itemName: Old Wooden Staff
+  description: 
+  icon: {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
+  attacks:
+  - attackName: Cast
+    animationClip: {fileID: 7400000, guid: c614d88d09b5d1f4692d018a791dffc0, type: 2}
+    direction: 3
+    projectile: {fileID: 3739521218246367991, guid: d5494d54f46f02f408a30eba9937e316, type: 3}
+    projectileForce: 50
+    useHitbox: 0
+    attackDelay: 0.02
+    damage: 10
+    stunTime: 0.15
+    camShakeIntensity: 2
+    camShakeDuration: 0.2
+    maxChargeTime: 1
+    chargeSpeed: 0.04
+    chargeDamageMultiplier: 2
+  range: 30
+  attackRate: 0.8
+  attackSound: {fileID: 8300000, guid: 2ae383cdbabf12840a2ae18b532c0ea2, type: 3}
+  contactSound: {fileID: 8300000, guid: c1109c8783b145544a54e6168f3bbd26, type: 3}
+  attackSoundPitchRange: {x: 0.9, y: 1.1}
+  blockProtectionPercent: 50

@@ -14,6 +14,10 @@ public class WeaponObject : ItemObject
     [SerializeField] Transform hitSpot;
     [SerializeField] SigilInventory sigilInventory;
 
+    [Header("VFX")]
+    [SerializeField] ParticleSystem attackParticles;
+    [SerializeField] ParticleSystem chargeParticles;
+
     bool inAttack = false;
     bool isBlocking = false;
 
@@ -112,6 +116,8 @@ public class WeaponObject : ItemObject
         cinemachineShake.ShakeCamera(attack.camShakeIntensity, attack.camShakeDuration, 0.5f, 80f);
         PlayAttackAudio();
 
+        if (attackParticles) attackParticles.Play();
+
         if (attack.projectile) LaunchProjectile(attack);
         if (attack.useHitbox) TriggerAttackHitbox(attack, weaponContext);
 
@@ -129,6 +135,8 @@ public class WeaponObject : ItemObject
             InputAction key = handPlacement.Equals(HandPlacement.Right) ? InputManager.Actions.Player.Attack1 : InputManager.Actions.Player.Attack2;
             charging = charging && chargeTime < attack.maxChargeTime && key.IsPressed();
 
+            SetChargeParticles(charging);
+
             if (charging)
             {
                 bool atApex = state.time >= attack.attackDelay;
@@ -144,15 +152,23 @@ public class WeaponObject : ItemObject
             yield return null;
         }
 
+        SetChargeParticles(false);
         state.speed = 1f;
+    }
+
+    void SetChargeParticles(bool active)
+    {
+        if (chargeParticles)
+        {
+            if (active) chargeParticles.Play();
+            else chargeParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        }
     }
 
     void LaunchProjectile(Attack attack)
     {
-        Rigidbody projectile = Instantiate(attack.projectile, hitSpot.position, hitSpot.rotation);
-
-        projectile.GetComponent<Rigidbody>().AddForce(cameraTransform.forward * attack.projectileForce, ForceMode.Impulse);
-        // projectile.Init(attack);
+        PlayerProjectile projectile = Instantiate(attack.projectile, hitSpot.position, hitSpot.rotation);
+        projectile.Init(attack.damage, attack.stunTime, cameraTransform.forward * attack.projectileForce);
     }
 
     void TriggerAttackHitbox(Attack attack, WeaponContext weaponContext)

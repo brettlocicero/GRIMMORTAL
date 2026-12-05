@@ -2963,6 +2963,8 @@ MonoBehaviour:
   deathVFXPrefab: {fileID: 2375243330899510526, guid: 2ca0324ebb09e4c4a865b580b48478da, type: 3}
   deathSFX: {fileID: 8300000, guid: fd1311da168b8584f978ba8bd054e726, type: 3}
   audioSource: {fileID: 7679946380430543039}
+  randomizeSelf: 0
+  possibleRandomParts: []
 --- !u!114 &4943892545165527718
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2975,6 +2977,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb6e908be8f29fa41af6b4c6ee2cd476, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RigidbodyEnemyMovement
+  noiseFrequency: 0.5
+  radialNoiseWeight: 0.5
   moveSpeed: 8
   rotationSpeed: 5
   stoppingDistance: 2
@@ -3036,7 +3040,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 1
   m_Constraints: 112
-  m_CollisionDetection: 1
+  m_CollisionDetection: 2
 --- !u!136 &8274500225571209933
 CapsuleCollider:
   m_ObjectHideFlags: 0

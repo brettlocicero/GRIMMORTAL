@@ -49,7 +49,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
   worldMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   lifetime: 5
 --- !u!96 &2813844544016649897
 TrailRenderer:
