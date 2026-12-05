@@ -16,7 +16,6 @@ public class WeaponObject : ItemObject
 
     [Header("VFX")]
     [SerializeField] ParticleSystem attackParticles;
-    [SerializeField] ParticleSystem chargeParticles;
 
     bool inAttack = false;
     bool isBlocking = false;
@@ -29,8 +28,6 @@ public class WeaponObject : ItemObject
 
     AudioSource audioSource;
     CinemachineShakeManager cinemachineShake;
-
-    float chargeTime = 0f;
 
     public bool IsBlocking => isBlocking;
 
@@ -85,7 +82,7 @@ public class WeaponObject : ItemObject
         sigilInventory.Trigger(SigilTrigger.Passive, passiveContext);
 
         InputAction key = handPlacement.Equals(HandPlacement.Right) ? InputManager.Actions.Player.Attack1 : InputManager.Actions.Player.Attack2;
-        bool pressedAttack = key.WasPressedThisFrame();
+        bool pressedAttack = key.IsPressed();
         bool ready = attackTimer >= stats.AttackRate;
 
         if (pressedAttack && ready && CanAttack())
@@ -106,10 +103,10 @@ public class WeaponObject : ItemObject
 
         comboIndex = ++comboIndex % weapon.attacks.Length;
 
-        yield return WindupWorker(attack);
+        AnimationState state = attackAnimation[attack.animationClip.name];
+        yield return new WaitUntil(() => state.time >= attack.attackDelay);
 
-        float chargePercent = attack.maxChargeTime > 0f ? chargeTime / attack.maxChargeTime : 0f;
-        weaponContext.Damage = attack.damage * Mathf.Lerp(1f, attack.chargeDamageMultiplier, chargePercent) * stats.DamageMultiplier;
+        weaponContext.Damage = attack.damage * stats.DamageMultiplier;
 
         sigilInventory.Trigger(SigilTrigger.OnAttack, weaponContext);
 
@@ -122,47 +119,6 @@ public class WeaponObject : ItemObject
         if (attack.useHitbox) TriggerAttackHitbox(attack, weaponContext);
 
         inAttack = false;
-    }
-
-    IEnumerator WindupWorker(Attack attack)
-    {
-        AnimationState state = attackAnimation[attack.animationClip.name];
-        bool charging = attack.maxChargeTime > 0f;
-        chargeTime = 0f;
-
-        while (charging || state.time < attack.attackDelay)
-        {
-            InputAction key = handPlacement.Equals(HandPlacement.Right) ? InputManager.Actions.Player.Attack1 : InputManager.Actions.Player.Attack2;
-            charging = charging && chargeTime < attack.maxChargeTime && key.IsPressed();
-
-            SetChargeParticles(charging);
-
-            if (charging)
-            {
-                bool atApex = state.time >= attack.attackDelay;
-                state.speed = atApex ? 0f : attack.chargeSpeed;
-                chargeTime += Time.deltaTime;
-            }
-
-            else
-            {
-                state.speed = 1f;
-            }
-
-            yield return null;
-        }
-
-        SetChargeParticles(false);
-        state.speed = 1f;
-    }
-
-    void SetChargeParticles(bool active)
-    {
-        if (chargeParticles)
-        {
-            if (active) chargeParticles.Play();
-            else chargeParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-        }
     }
 
     void LaunchProjectile(Attack attack)

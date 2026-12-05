@@ -6,10 +6,13 @@ public class PlayerProjectile : MonoBehaviour
     [SerializeField] LayerMask hitMask;
     [SerializeField] float radius = 0.2f;
     [SerializeField] float lifetime = 5f;
+    [SerializeField] ParticleSystem particleSystem;
 
     Rigidbody rb;
     float damage;
     float stunTime;
+
+    bool hasHit = false;
 
     void Awake()
     {
@@ -36,9 +39,20 @@ public class PlayerProjectile : MonoBehaviour
 
     void Hit(RaycastHit hit)
     {
+        if (hasHit) return;
+
         if (hit.collider.TryGetComponent(out EnemyAI enemy))
             enemy.TakeDamage(damage, stunTime, AttackDirection.None, hit.point);
 
-        Destroy(gameObject);
+        Destroy(gameObject, 3f);
+
+        rb.isKinematic = true;
+        if (particleSystem) particleSystem.Stop();
+        foreach (MeshRenderer mr in GetComponentsInChildren<MeshRenderer>())
+        {
+            mr.enabled = false;
+        }
+
+        hasHit = true;
     }
 }

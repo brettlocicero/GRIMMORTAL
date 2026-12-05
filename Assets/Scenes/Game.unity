@@ -1396,7 +1396,6 @@ MonoBehaviour:
   hitSpot: {fileID: 1843475689}
   sigilInventory: {fileID: 2464802705664214214}
   attackParticles: {fileID: 2087301006}
-  chargeParticles: {fileID: 895267854}
 --- !u!1 &552520999
 GameObject:
   m_ObjectHideFlags: 0
@@ -11962,7 +11961,6 @@ MonoBehaviour:
   hitSpot: {fileID: 7453685442814268844}
   sigilInventory: {fileID: 2464802705664214214}
   attackParticles: {fileID: 0}
-  chargeParticles: {fileID: 0}
 --- !u!23 &1706476644382212149
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -13875,7 +13873,7 @@ MonoBehaviour:
   cameraTransform: {fileID: 1645043673697855290}
   cinemachineCam: {fileID: 2805067767460663181}
   audioSource: {fileID: 1849080657263785585}
-  moveSpeed: 10
+  moveSpeed: 14
   gravity: -40
   jumpHeight: 3
   airControl: 4

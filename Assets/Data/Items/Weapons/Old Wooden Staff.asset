@@ -27,9 +27,6 @@ MonoBehaviour:
     stunTime: 0.15
     camShakeIntensity: 2
     camShakeDuration: 0.2
-    maxChargeTime: 1
-    chargeSpeed: 0.04
-    chargeDamageMultiplier: 2
   range: 30
   attackRate: 0.8
   attackSound: {fileID: 8300000, guid: 2ae383cdbabf12840a2ae18b532c0ea2, type: 3}
