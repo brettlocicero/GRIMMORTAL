@@ -13,7 +13,7 @@ public class RegionGenerator : MonoBehaviour
     [SerializeField] Animator playerTransitionAnimator;
     [SerializeField] GameObject hubObjects;
     [SerializeField] PlayerController player;
-    [SerializeField] Transform hubSpawn;
+    [SerializeField] RegionSO hubRegion;
 
     [Header("UI")]
     [SerializeField] TextMeshProUGUI regionInfoText;
@@ -52,6 +52,7 @@ public class RegionGenerator : MonoBehaviour
     IEnumerator GenerateRegionWorker(RegionSO region)
     {
         PlayTransitionFX();
+        RunStats.Instance.Reset();
 
         yield return new WaitForSeconds(1f);
 
@@ -60,7 +61,6 @@ public class RegionGenerator : MonoBehaviour
         currentRegion = region;
         roomIndex = 0;
 
-        SpawnLandmarks();
         SpawnRoom();
         region.SetRegionAmbience();
     }
@@ -78,15 +78,6 @@ public class RegionGenerator : MonoBehaviour
 
         roomIndex++;
         SpawnRoom();
-    }
-
-    void SpawnLandmarks()
-    {
-        if (landmarkParent)
-            Destroy(landmarkParent.gameObject);
-
-        landmarkParent = new GameObject("Landmarks").transform;
-        currentRegion.SpawnLandmarks(transform.position, landmarkParent, rng);
     }
 
     void SpawnRoom()
@@ -110,28 +101,10 @@ public class RegionGenerator : MonoBehaviour
 
     public void ReturnToHub()
     {
-        StartCoroutine(ReturnToHubWorker());
-    }
-
-    IEnumerator ReturnToHubWorker()
-    {
-        player.MovementLocked = true;
-        PlayTransitionFX();
-
-        yield return new WaitForSeconds(1f);
-
         if (currentRoom)
             Destroy(currentRoom.gameObject);
 
-        if (landmarkParent)
-            Destroy(landmarkParent.gameObject);
-
-        regionInfoText.text = "";
         hubObjects.SetActive(true);
-
-        player.Teleport(hubSpawn.position, hubSpawn.rotation);
-        player.MovementLocked = false;
-
-        PlayerState.Instance.Revive();
+        hubRegion.SetRegionAmbience();
     }
 }

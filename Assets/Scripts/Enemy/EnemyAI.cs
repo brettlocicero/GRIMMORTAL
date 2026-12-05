@@ -106,7 +106,8 @@ public class EnemyAI : MonoBehaviour
         if (!isDead)
         {
             UIManager.Instance.DisplayDamageNumber(transform, hitPoint, damage);
-
+            RunStats.Instance.DamageDealt += damage;
+            
             currentHealth -= damage;
             killed = currentHealth <= 0f;
 

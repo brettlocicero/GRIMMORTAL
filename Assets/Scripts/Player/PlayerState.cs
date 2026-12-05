@@ -1,3 +1,4 @@
+using System;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
@@ -18,12 +19,12 @@ public class PlayerState : MonoBehaviour
     [SerializeField, Range(0f, 1f)] float flashAlpha = 0.4f;
     [SerializeField] float flashDuration = 0.3f;
 
+    public static Action OnPlayerDied;
     PlayerCurrency playerCurrency;
-
     int health;
-    bool isDead;
 
     public int Health => health;
+    public bool IsDead => health <= 0;
 
     void Awake()
     {
@@ -42,26 +43,20 @@ public class PlayerState : MonoBehaviour
 
     public void Damage(int amount)
     {
-        if (!isDead)
+        if (!IsDead)
         {
             health = Mathf.Max(0, health - amount);
+            RunStats.Instance.DamageTaken += amount;
             UpdateHealthUI();
             PlayDamageFX();
 
-            if (health <= 0)
-                Die();
+            if (IsDead)
+                OnPlayerDied?.Invoke();
         }
     }
 
-    void Die()
+    public void ResetHealth()
     {
-        isDead = true;
-        RegionGenerator.Instance.ReturnToHub();
-    }
-
-    public void Revive()
-    {
-        isDead = false;
         health = maxHealth;
         UpdateHealthUI();
     }
