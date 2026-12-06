@@ -3015,7 +3015,7 @@ MonoBehaviour:
   playerLayerMask:
     serializedVersion: 2
     m_Bits: 128
-  damage: 10
+  damage: 1
   hitTime: 0.6666667
   duration: 1.25
 --- !u!54 &7540113765672842631

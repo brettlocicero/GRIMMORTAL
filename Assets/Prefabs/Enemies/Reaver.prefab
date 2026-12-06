@@ -1401,7 +1401,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
   movement: {fileID: 7816483517489117248}
   attack: {fileID: 8535636954161503590}
-  maxHealth: 100
+  maxHealth: 20
   threat: 2
   thinkInterval: 0.5
   animator: {fileID: 4998154998878591481}
@@ -1457,7 +1457,7 @@ MonoBehaviour:
   enemy: {fileID: 5806459422623814206}
   firePoint: {fileID: 5351491958640160067}
   projectilePrefab: {fileID: 1835684278845660285, guid: b37917be1b15e4246893f650fd5cb8e9, type: 3}
-  damage: 10
+  damage: 1
   projectileSpeed: 20
   aimHeight: 1
   fireTime: 0.35
