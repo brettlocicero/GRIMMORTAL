@@ -1413,6 +1413,8 @@ MonoBehaviour:
   audioSource: {fileID: 4004058281091155579}
   randomizeSelf: 0
   possibleRandomParts: []
+  flashMaterial: {fileID: 2100000, guid: 45e9341dc2525cb4bacda1aadfb7090c, type: 2}
+  flashDuration: 0.15
 --- !u!114 &7816483517489117248
 MonoBehaviour:
   m_ObjectHideFlags: 0

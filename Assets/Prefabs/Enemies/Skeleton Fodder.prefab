@@ -2969,6 +2969,8 @@ MonoBehaviour:
   - {fileID: 5465883793292108570}
   - {fileID: 8393182428365688083}
   - {fileID: 3978225930237023356}
+  flashMaterial: {fileID: 2100000, guid: 45e9341dc2525cb4bacda1aadfb7090c, type: 2}
+  flashDuration: 0.15
 --- !u!114 &4943892545165527718
 MonoBehaviour:
   m_ObjectHideFlags: 0

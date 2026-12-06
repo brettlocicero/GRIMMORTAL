@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public class EnemyAI : MonoBehaviour
@@ -32,6 +33,15 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] bool randomizeSelf = false;
     [SerializeField] GameObject[] possibleRandomParts;
 
+    [Header("Hit Flash")]
+    [SerializeField] Material flashMaterial;
+    [SerializeField] float flashDuration = 0.08f;
+
+    MeshRenderer[] renderers;
+    Material[][] originalMaterials;
+    Material[][] flashMaterials;
+    Coroutine flashRoutine;
+
     PlayerState target;
     float currentHealth;
     float nextThinkTime;
@@ -46,6 +56,7 @@ public class EnemyAI : MonoBehaviour
     void Awake()
     {
         currentHealth = maxHealth;
+        CacheMaterials();
     }
 
     void Start()
@@ -163,6 +174,8 @@ public class EnemyAI : MonoBehaviour
 
     void PlayHitFX()
     {
+        Flash();
+
         if (audioSource && hitSFX)
             audioSource.PlayOneShot(hitSFX);
 
@@ -212,5 +225,47 @@ public class EnemyAI : MonoBehaviour
                 }
             }
         }
+    }
+
+    void CacheMaterials()
+    {
+        renderers = GetComponentsInChildren<MeshRenderer>();
+        originalMaterials = new Material[renderers.Length][];
+        flashMaterials = new Material[renderers.Length][];
+
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            originalMaterials[i] = renderers[i].sharedMaterials;
+
+            flashMaterials[i] = new Material[originalMaterials[i].Length];
+            Array.Fill(flashMaterials[i], flashMaterial);
+        }
+    }
+
+    void Flash()
+    {
+        if (flashMaterial)
+        {
+            if (flashRoutine != null)
+                StopCoroutine(flashRoutine);
+
+            flashRoutine = StartCoroutine(FlashRoutine());
+        }
+    }
+
+    IEnumerator FlashRoutine()
+    {
+        SetMaterials(flashMaterials);
+
+        yield return new WaitForSeconds(flashDuration);
+
+        SetMaterials(originalMaterials);
+        flashRoutine = null;
+    }
+
+    void SetMaterials(Material[][] materials)
+    {
+        for (int i = 0; i < renderers.Length; i++)
+            renderers[i].sharedMaterials = materials[i];
     }
 }
