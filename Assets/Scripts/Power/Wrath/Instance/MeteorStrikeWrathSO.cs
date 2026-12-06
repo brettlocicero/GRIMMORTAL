@@ -1,8 +1,8 @@
 using System.Collections;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "WrathOfTheMeteor", menuName = "Scriptable Objects/Wraths/WrathOfTheMeteor")]
-public class WrathOfTheMeteorSO : WrathSO
+[CreateAssetMenu(fileName = "MeteorStrikeWrathSO", menuName = "Scriptable Objects/Wraths/MeteorStrikeWrathSO")]
+public class MeteorStrikeWrathSO : WrathSO
 {
     [Header("Meteor")]
     [SerializeField] Meteor meteorPrefab;
