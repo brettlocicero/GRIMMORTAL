@@ -1462,7 +1462,7 @@ MonoBehaviour:
   damage: 1
   projectileSpeed: 20
   aimHeight: 1
-  fireTime: 0.35
+  fireTime: 0.8333333
   duration: 0.8
 --- !u!136 &6246488238714430806
 CapsuleCollider:
