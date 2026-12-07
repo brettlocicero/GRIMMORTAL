@@ -1,7 +1,7 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "SwiftHandsSigil", menuName = "Scriptable Objects/Sigils/SwiftHandsSigil")]
-public class SwiftHandsSigilSO : SigilSO
+[CreateAssetMenu(fileName = "SwiftHandsRing", menuName = "Scriptable Objects/Rings/SwiftHandsRing")]
+public class SwiftHandsRingSO : RingSO
 {
     [SerializeField, Range(0f, 0.9f)] float speedBonus = 0.2f;
 

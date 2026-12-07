@@ -2985,7 +2985,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RigidbodyEnemyMovement
   noiseFrequency: 0.5
   radialNoiseWeight: 0.5
-  moveSpeed: 8
+  moveSpeed: 14
   rotationSpeed: 5
   stoppingDistance: 2
   ignoreMovementRotation: 0

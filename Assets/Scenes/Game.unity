@@ -2910,7 +2910,7 @@ MonoBehaviour:
   handPlacement: 1
   attackAnimation: {fileID: 203751632}
   hitSpot: {fileID: 1843475689}
-  sigilInventory: {fileID: 2464802705664214214}
+  playerInventory: {fileID: 2464802705664214214}
   attackParticles: {fileID: 2087301006}
 --- !u!1 &542620104
 GameObject:
@@ -18395,7 +18395,7 @@ MonoBehaviour:
   handPlacement: 1
   attackAnimation: {fileID: 3797008671422118849}
   hitSpot: {fileID: 7453685442814268844}
-  sigilInventory: {fileID: 2464802705664214214}
+  playerInventory: {fileID: 2464802705664214214}
   attackParticles: {fileID: 0}
 --- !u!23 &1706476644382212149
 MeshRenderer:
@@ -29776,7 +29776,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40da8cd9961a23747abd49559cbba642, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCurrency
-  currency: 0
+  currency: 100
   currencyText: {fileID: 34829263}
   gainText: {fileID: 382611021}
   fadeInTime: 0.1

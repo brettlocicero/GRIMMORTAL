@@ -85,4 +85,9 @@ public class PlayerState : MonoBehaviour
     {
         playerCurrency.AddCurrency(amount);
     }
+
+    public bool TrySpendCurrency(int amount)
+    {
+        return playerCurrency.TrySpend(amount);
+    }
 }

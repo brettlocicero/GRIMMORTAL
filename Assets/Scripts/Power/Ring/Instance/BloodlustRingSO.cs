@@ -1,7 +1,7 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "BloodlustSigil", menuName = "Scriptable Objects/Sigils/BloodlustSigil")]
-public class BloodlustSigilSO : SigilSO
+[CreateAssetMenu(fileName = "BloodlustRing", menuName = "Scriptable Objects/Ring/BloodlustRing")]
+public class BloodlustRingSO : RingSO
 {
     [SerializeField] float bonusPerKill = 0.05f;
     [SerializeField] float maxBonus = 0.5f;

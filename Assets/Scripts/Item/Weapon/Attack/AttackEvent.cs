@@ -1,4 +1,4 @@
-public enum SigilTrigger
+public enum AttackEvent
 {
     Passive,
     OnAttack,

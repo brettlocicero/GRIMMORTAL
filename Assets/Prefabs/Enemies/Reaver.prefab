@@ -1450,7 +1450,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c04c11cd93292b94693581a3d395c1ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RangedEnemyAttack
-  range: 20
+  range: 8
   minRange: 0
   cooldown: 1
   attacksWhileMoving: 1

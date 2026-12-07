@@ -1,25 +1,25 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class SigilInventory : MonoBehaviour
+public class PlayerInventory : MonoBehaviour
 {
-    [SerializeField] SigilSO[] startingSigils;
+    [SerializeField] RingSO[] startingSigils;
 
-    Dictionary<SigilSO, int> sigils = new();
+    Dictionary<RingSO, int> sigils = new();
 
     void Awake()
     {
-        foreach (SigilSO sigil in startingSigils)
+        foreach (RingSO sigil in startingSigils)
             Add(sigil);
     }
 
-    public void Add(SigilSO sigil)
+    public void Add(RingSO sigil)
     {
         sigils.TryGetValue(sigil, out int stacks);
         sigils[sigil] = stacks + 1;
     }
 
-    public void Trigger(SigilTrigger trigger, WeaponContext context)
+    public void Trigger(AttackEvent trigger, WeaponContext context)
     {
         foreach (var (sigil, stacks) in sigils)
         {

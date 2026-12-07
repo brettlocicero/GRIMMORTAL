@@ -12,7 +12,7 @@ public class WeaponObject : ItemObject
     [SerializeField] HandPlacement handPlacement;
     [SerializeField] Animation attackAnimation;
     [SerializeField] Transform hitSpot;
-    [SerializeField] SigilInventory sigilInventory;
+    [SerializeField] PlayerInventory playerInventory;
 
     [Header("VFX")]
     [SerializeField] ParticleSystem attackParticles;
@@ -79,7 +79,7 @@ public class WeaponObject : ItemObject
         attackTimer += Time.deltaTime;
 
         stats.AttackRate = weapon.attackRate;
-        sigilInventory.Trigger(SigilTrigger.Passive, passiveContext);
+        playerInventory.Trigger(AttackEvent.Passive, passiveContext);
 
         InputAction key = handPlacement.Equals(HandPlacement.Right) ? InputManager.Actions.Player.Attack1 : InputManager.Actions.Player.Attack2;
         bool pressedAttack = key.IsPressed();
@@ -108,7 +108,7 @@ public class WeaponObject : ItemObject
 
         weaponContext.Damage = attack.damage * stats.DamageMultiplier;
 
-        sigilInventory.Trigger(SigilTrigger.OnAttack, weaponContext);
+        playerInventory.Trigger(AttackEvent.OnAttack, weaponContext);
 
         cinemachineShake.ShakeCamera(attack.camShakeIntensity, attack.camShakeDuration, 0.5f, 80f);
         PlayAttackAudio();
@@ -149,7 +149,7 @@ public class WeaponObject : ItemObject
 
     void DamageEnemies(Attack attack, WeaponContext weaponContext)
     {
-        sigilInventory.Trigger(SigilTrigger.OnHit, weaponContext);
+        playerInventory.Trigger(AttackEvent.OnHit, weaponContext);
 
         List<EnemyAI> killedEnemies = new();
 
@@ -164,7 +164,7 @@ public class WeaponObject : ItemObject
         weaponContext.KilledEnemies = killedEnemies.ToArray();
 
         if (killedEnemies.Count > 0)
-            sigilInventory.Trigger(SigilTrigger.OnKill, weaponContext);
+            playerInventory.Trigger(AttackEvent.OnKill, weaponContext);
     }
 
     IEnumerator HitstopWorker(string clipName, float duration)

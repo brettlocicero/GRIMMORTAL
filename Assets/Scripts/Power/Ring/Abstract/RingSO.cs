@@ -1,16 +1,16 @@
 using UnityEngine;
 
-public abstract class SigilSO : ScriptableObject
+public abstract class RingSO : ScriptableObject
 {
-    [SerializeField] string sigilName;
+    [SerializeField] string ringName;
     [SerializeField, TextArea] string description;
     [SerializeField] Sprite icon;
-    [SerializeField] SigilTrigger trigger;
+    [SerializeField] AttackEvent trigger;
 
-    public string SigilName => sigilName;
+    public string RingName => ringName;
     public string Description => description;
     public Sprite Icon => icon;
-    public SigilTrigger Trigger => trigger;
+    public AttackEvent Trigger => trigger;
 
     public abstract void Apply(WeaponContext context, int stacks);
 }

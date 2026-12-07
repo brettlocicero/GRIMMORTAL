@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 362e303583eef074bb91ee0c7b50621e, type: 3}
-  m_Name: Swift Sigil
+  m_Name: Swift Ring
   m_EditorClassIdentifier: Assembly-CSharp::SwiftHandsSigilSO
   sigilName: Swift Sigil
   description: Attack rate is 20% faster.

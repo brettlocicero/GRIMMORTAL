@@ -1,7 +1,7 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "BurnSigil", menuName = "Scriptable Objects/Sigils/BurnSigil")]
-public class BurnSigilSO : SigilSO
+[CreateAssetMenu(fileName = "BurnRing", menuName = "Scriptable Objects/Rings/BurnRing")]
+public class BurnRingSO : RingSO
 {
     [SerializeField] float damagePerTick = 3f;
     [SerializeField] float tickInterval = 0.5f;

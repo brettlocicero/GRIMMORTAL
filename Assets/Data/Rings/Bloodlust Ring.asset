@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 831b33a2578943e48875dd3159297b9c, type: 3}
-  m_Name: Bloodlust Sigil
+  m_Name: Bloodlust Ring
   m_EditorClassIdentifier: Assembly-CSharp::BloodlustSigilSO
   sigilName: Bloodlust Sigil
   description: Each kill adds a stacking +5% damage for 5 seconds, and the timer refreshes on every kill.

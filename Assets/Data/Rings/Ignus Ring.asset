@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a7d06c54c8c57d246ab33498b8bc347a, type: 3}
-  m_Name: Ignus Sigil
+  m_Name: Ignus Ring
   m_EditorClassIdentifier: Assembly-CSharp::BurnSigilSO
   sigilName: Ignus Sigil
   description: Ignites the enemy.

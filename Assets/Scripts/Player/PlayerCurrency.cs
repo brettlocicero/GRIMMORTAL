@@ -33,6 +33,19 @@ public class PlayerCurrency : MonoBehaviour
         PlayGainAnimation();
     }
 
+    public bool TrySpend(int amount)
+    {
+        bool canAfford = currency >= amount;
+
+        if (canAfford)
+        {
+            currency -= amount;
+            UpdateCurrencyUI();
+        }
+
+        return canAfford;
+    }
+
     void UpdateCurrencyUI()
     {
         currencyText.SetText("{0}", currency);
