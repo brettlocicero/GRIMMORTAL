@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -7,12 +8,12 @@ public class PlayerProjectile : MonoBehaviour
     [SerializeField] float radius = 0.2f;
     [SerializeField] float lifetime = 5f;
     [SerializeField] ParticleSystem particleSystem;
+    [SerializeField] bool destroyOnHit;
 
     Rigidbody rb;
+    HashSet<EnemyAI> hitEnemies = new();
     float damage;
     float stunTime;
-
-    bool hasHit = false;
 
     void Awake()
     {
@@ -33,26 +34,33 @@ public class PlayerProjectile : MonoBehaviour
         Vector3 velocity = rb.linearVelocity;
         float distance = velocity.magnitude * Time.fixedDeltaTime;
 
-        if (Physics.SphereCast(rb.position, radius, velocity.normalized, out RaycastHit hit, distance, hitMask, QueryTriggerInteraction.Ignore))
-            Hit(hit);
+        RaycastHit[] hits = Physics.SphereCastAll(rb.position, radius, velocity.normalized, distance, hitMask, QueryTriggerInteraction.Ignore);
+
+        for (int i = 0; i < hits.Length && enabled; i++)
+            Hit(hits[i]);
     }
 
     void Hit(RaycastHit hit)
     {
-        if (hasHit) return;
+        bool isEnemy = hit.collider.TryGetComponent(out EnemyAI enemy);
 
-        if (hit.collider.TryGetComponent(out EnemyAI enemy))
+        if (isEnemy && hitEnemies.Add(enemy))
             enemy.TakeDamage(damage, stunTime, AttackDirection.None, hit.point);
 
-        Destroy(gameObject, 3f);
+        if (!isEnemy || destroyOnHit)
+            Stop();
+    }
 
+    void Stop()
+    {
+        enabled = false;
         rb.isKinematic = true;
-        if (particleSystem) particleSystem.Stop();
-        foreach (MeshRenderer mr in GetComponentsInChildren<MeshRenderer>())
-        {
-            mr.enabled = false;
-        }
 
-        hasHit = true;
+        if (particleSystem) particleSystem.Stop();
+
+        foreach (MeshRenderer mr in GetComponentsInChildren<MeshRenderer>())
+            mr.enabled = false;
+
+        Destroy(gameObject, 3f);
     }
 }

@@ -117,7 +117,7 @@ public class WeaponObject : ItemObject
 
         if (attackParticles) attackParticles.Play();
 
-        if (attack.projectile) LaunchProjectile(attack, weaponContext);
+        if (attack.projectile && chargePercent >= attack.projectileChargeThreshold) LaunchProjectile(attack, weaponContext);
         if (attack.useHitbox) TriggerAttackHitbox(attack, weaponContext);
 
         inAttack = false;
