@@ -27,7 +27,7 @@ MonoBehaviour:
     stunTime: 0.5
     camShakeIntensity: 3
     camShakeDuration: 0.5
-    maxChargeTime: 1
+    maxChargeTime: 0.5
     chargeSpeed: 0.25
     chargeDamageMultiplier: 2
     projectileChargeThreshold: 0.7
@@ -42,7 +42,7 @@ MonoBehaviour:
     stunTime: 0.5
     camShakeIntensity: 3
     camShakeDuration: 0.5
-    maxChargeTime: 1
+    maxChargeTime: 0.5
     chargeSpeed: 0.25
     chargeDamageMultiplier: 2
     projectileChargeThreshold: 0.7
