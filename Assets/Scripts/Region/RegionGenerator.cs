@@ -86,6 +86,7 @@ public class RegionGenerator : MonoBehaviour
             Destroy(currentRoom.gameObject);
 
         currentRoom = currentRegion.SpawnRoom(roomIndex, transform.position, rng);
+        currentRegion.SpawnShrines(currentRoom, rng);
     }
 
     void PlayTransitionFX()

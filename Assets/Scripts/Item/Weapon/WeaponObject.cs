@@ -25,11 +25,14 @@ public class WeaponObject : ItemObject
     WeaponContext passiveContext;
     float attackTimer = 0f;
     int comboIndex = 0;
+    float chargeTime = 0f;
 
     AudioSource audioSource;
     CinemachineShakeManager cinemachineShake;
 
     public bool IsBlocking => isBlocking;
+
+    InputAction AttackKey => handPlacement == HandPlacement.Right ? InputManager.Actions.Player.Attack1 : InputManager.Actions.Player.Attack2;
 
     protected override void Start()
     {
@@ -81,8 +84,7 @@ public class WeaponObject : ItemObject
         stats.AttackRate = weapon.attackRate;
         playerInventory.Trigger(AttackEvent.Passive, passiveContext);
 
-        InputAction key = handPlacement.Equals(HandPlacement.Right) ? InputManager.Actions.Player.Attack1 : InputManager.Actions.Player.Attack2;
-        bool pressedAttack = key.IsPressed();
+        bool pressedAttack = AttackKey.WasPressedThisFrame();
         bool ready = attackTimer >= stats.AttackRate;
 
         if (pressedAttack && ready && CanAttack())
@@ -103,10 +105,10 @@ public class WeaponObject : ItemObject
 
         comboIndex = ++comboIndex % weapon.attacks.Length;
 
-        AnimationState state = attackAnimation[attack.animationClip.name];
-        yield return new WaitUntil(() => state.time >= attack.attackDelay);
+        yield return WindupWorker(attack);
 
-        weaponContext.Damage = attack.damage * stats.DamageMultiplier;
+        float chargePercent = attack.maxChargeTime > 0f ? chargeTime / attack.maxChargeTime : 0f;
+        weaponContext.Damage = attack.damage * Mathf.Lerp(1f, attack.chargeDamageMultiplier, chargePercent) * stats.DamageMultiplier;
 
         playerInventory.Trigger(AttackEvent.OnAttack, weaponContext);
 
@@ -115,16 +117,44 @@ public class WeaponObject : ItemObject
 
         if (attackParticles) attackParticles.Play();
 
-        if (attack.projectile) LaunchProjectile(attack);
+        if (attack.projectile) LaunchProjectile(attack, weaponContext);
         if (attack.useHitbox) TriggerAttackHitbox(attack, weaponContext);
 
         inAttack = false;
     }
 
-    void LaunchProjectile(Attack attack)
+    IEnumerator WindupWorker(Attack attack)
+    {
+        AnimationState state = attackAnimation[attack.animationClip.name];
+        bool charging = attack.maxChargeTime > 0f;
+        chargeTime = 0f;
+
+        while (charging || state.time < attack.attackDelay)
+        {
+            charging = charging && chargeTime < attack.maxChargeTime && AttackKey.IsPressed();
+
+            if (charging)
+            {
+                bool atApex = state.time >= attack.attackDelay;
+                state.speed = atApex ? 0f : attack.chargeSpeed;
+                chargeTime += Time.deltaTime;
+            }
+
+            else
+            {
+                state.speed = 1f;
+            }
+
+            yield return null;
+        }
+
+        state.speed = 1f;
+    }
+
+    void LaunchProjectile(Attack attack, WeaponContext weaponContext)
     {
         PlayerProjectile projectile = Instantiate(attack.projectile, hitSpot.position, hitSpot.rotation);
-        projectile.Init(attack.damage, attack.stunTime, cameraTransform.forward * attack.projectileForce);
+        projectile.Init(weaponContext.Damage, attack.stunTime, cameraTransform.forward * attack.projectileForce);
     }
 
     void TriggerAttackHitbox(Attack attack, WeaponContext weaponContext)

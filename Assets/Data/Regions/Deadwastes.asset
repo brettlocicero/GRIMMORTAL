@@ -15,6 +15,13 @@ MonoBehaviour:
   regionName: Deadwastes
   rooms:
   - {fileID: 589837623608934802, guid: 9bc698730a7010147bff852c1d14cb83, type: 3}
+  regionRadius: 500
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 256
+  shrineCount: 20
+  shrines:
+  - {fileID: 2405955700742310465, guid: 6f09725e5bb26f041bbcda0cd9366d8e, type: 3}
   skybox: {fileID: 2100000, guid: b83849c4866e093419a13d4e9a89c1c7, type: 2}
   ambientSkyColor: {r: 0.412, g: 0.412, b: 0.412, a: 1}
   fogColor: {r: 0.16981131, g: 0.16981131, b: 0.16981131, a: 1}

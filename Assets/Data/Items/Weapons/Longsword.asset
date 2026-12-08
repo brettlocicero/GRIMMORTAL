@@ -28,7 +28,7 @@ MonoBehaviour:
     camShakeIntensity: 3
     camShakeDuration: 0.5
     maxChargeTime: 1
-    chargeSpeed: 0.2
+    chargeSpeed: 0.4
     chargeDamageMultiplier: 2
   - attackName: Right Swing
     animationClip: {fileID: 7400000, guid: 7cf44fb0814eb09419a70557fa07f9fc, type: 2}
@@ -42,11 +42,10 @@ MonoBehaviour:
     camShakeIntensity: 3
     camShakeDuration: 0.5
     maxChargeTime: 1
-    chargeSpeed: 0.2
+    chargeSpeed: 0.4
     chargeDamageMultiplier: 2
   range: 3
   attackRate: 1
   attackSound: {fileID: 8300000, guid: 4dc4d35a236051d4aa1c7d237c725994, type: 3}
   contactSound: {fileID: 8300000, guid: c1109c8783b145544a54e6168f3bbd26, type: 3}
   attackSoundPitchRange: {x: 0.7, y: 0.9}
-  blockProtectionPercent: 50

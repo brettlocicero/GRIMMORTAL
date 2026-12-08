@@ -28,7 +28,7 @@ MonoBehaviour:
     camShakeIntensity: 2
     camShakeDuration: 0.2
   range: 30
-  attackRate: 0.8
+  attackRate: 0.3
   attackSound: {fileID: 8300000, guid: 2ae383cdbabf12840a2ae18b532c0ea2, type: 3}
   contactSound: {fileID: 8300000, guid: c1109c8783b145544a54e6168f3bbd26, type: 3}
   attackSoundPitchRange: {x: 0.9, y: 1.1}
