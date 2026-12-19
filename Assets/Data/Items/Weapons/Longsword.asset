@@ -22,13 +22,13 @@ MonoBehaviour:
     projectile: {fileID: 6597553084226165335, guid: b695a6940e990dc4c8dddb28fbe75a38, type: 3}
     projectileForce: 200
     useHitbox: 1
-    attackDelay: 0.41666666
+    attackDelay: 0.23333333
     damage: 10
     stunTime: 0.5
     camShakeIntensity: 3
     camShakeDuration: 0.5
     maxChargeTime: 0.5
-    chargeSpeed: 0.25
+    chargeSpeed: 0.2
     chargeDamageMultiplier: 2
     projectileChargeThreshold: 0.7
   - attackName: Right Swing
@@ -37,16 +37,16 @@ MonoBehaviour:
     projectile: {fileID: 6597553084226165335, guid: b695a6940e990dc4c8dddb28fbe75a38, type: 3}
     projectileForce: 200
     useHitbox: 1
-    attackDelay: 0.41666666
+    attackDelay: 0.245
     damage: 10
     stunTime: 0.5
     camShakeIntensity: 3
     camShakeDuration: 0.5
     maxChargeTime: 0.5
-    chargeSpeed: 0.25
+    chargeSpeed: 0.2
     chargeDamageMultiplier: 2
     projectileChargeThreshold: 0.7
-  range: 3
+  range: 2
   attackRate: 1
   attackSound: {fileID: 8300000, guid: 4dc4d35a236051d4aa1c7d237c725994, type: 3}
   contactSound: {fileID: 8300000, guid: c1109c8783b145544a54e6168f3bbd26, type: 3}

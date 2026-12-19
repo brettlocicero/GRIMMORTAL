@@ -8,6 +8,7 @@ public class RoomObject : MonoBehaviour
     [SerializeField] int maxAlive = 30;
 
     [Header("Spawning")]
+    [SerializeField] bool spawningEnabled = false;
     [SerializeField] float spawnRadius = 25f;
     [SerializeField] LayerMask groundMask;
     [SerializeField] float rayHeight = 50f;
@@ -42,6 +43,8 @@ public class RoomObject : MonoBehaviour
 
     public void StartEnemySpawning()
     {
+        if (!spawningEnabled) return;
+
         elapsed = 0f;
         spawnTimer = 0f;
         alive = 0;
