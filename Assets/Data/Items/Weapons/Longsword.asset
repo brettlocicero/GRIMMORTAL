@@ -22,7 +22,7 @@ MonoBehaviour:
     projectile: {fileID: 6597553084226165335, guid: b695a6940e990dc4c8dddb28fbe75a38, type: 3}
     projectileForce: 200
     useHitbox: 1
-    attackDelay: 0.3833333
+    attackDelay: 0.4
     damage: 10
     stunTime: 0.5
     camShakeIntensity: 3
@@ -37,7 +37,7 @@ MonoBehaviour:
     projectile: {fileID: 6597553084226165335, guid: b695a6940e990dc4c8dddb28fbe75a38, type: 3}
     projectileForce: 200
     useHitbox: 1
-    attackDelay: 0.38333333
+    attackDelay: 0.4
     damage: 10
     stunTime: 0.5
     camShakeIntensity: 3
