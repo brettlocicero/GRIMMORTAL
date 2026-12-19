@@ -1,7 +1,9 @@
 using System.Collections;
 using TMPro;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
+[NoAutoStaticsCleanup]
 public class RegionGenerator : MonoBehaviour
 {
     public static RegionGenerator Instance;
