@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
 public class UIManager : MonoBehaviour
 {
     public static UIManager Instance;

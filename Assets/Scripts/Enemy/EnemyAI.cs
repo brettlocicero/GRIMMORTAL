@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 
+[Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
 public class EnemyAI : MonoBehaviour
 {
     public Action<EnemyAI> OnEnemyKilled;

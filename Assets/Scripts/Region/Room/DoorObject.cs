@@ -11,7 +11,7 @@ public class DoorObject : MonoBehaviour, IInteractable
 
     public void Interact()
     {
-        room.Unlocked = true;
+        // room.Unlocked = true;
         Destroy(gameObject);
     }
 }

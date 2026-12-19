@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using Unity.Cinemachine;
 
+[Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
 public class CinemachineShakeManager : MonoBehaviour
 {
     public static CinemachineShakeManager Instance;

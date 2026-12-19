@@ -2938,7 +2938,7 @@ MonoBehaviour:
   attackAnimation: {fileID: 203751632}
   hitSpot: {fileID: 1843475689}
   playerInventory: {fileID: 2464802705664214214}
-  attackParticles: {fileID: 2087301006}
+  attackParticles: {fileID: 0}
 --- !u!1 &542620104
 GameObject:
   m_ObjectHideFlags: 0
@@ -6994,9 +6994,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RegionGenerator
   playerTransitionAnimator: {fileID: 2265449290646916190}
   hubObjects: {fileID: 238544259}
-  player: {fileID: 4180316113526388819}
-  hubRegion: {fileID: 11400000, guid: 1000697888661ed4aab3203d5c2a0ba5, type: 2}
-  regionInfoText: {fileID: 2105353052}
+  player: {fileID: 0}
+  hubRegion: {fileID: 0}
+  regionInfoText: {fileID: 0}
 --- !u!82 &911830138
 AudioSource:
   m_ObjectHideFlags: 0
