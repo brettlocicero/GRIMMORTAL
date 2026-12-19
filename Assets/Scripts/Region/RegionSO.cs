@@ -5,15 +5,12 @@ using UnityEngine;
 public class RegionSO : ScriptableObject
 {
     [SerializeField] string regionName;
-    [SerializeField] RoomObject[] rooms;
-
-    [Header("Object Spawning")]
-    [SerializeField] float regionRadius = 500f;
+    [SerializeField] GameObject regionBase;
+    [SerializeField] float radius = 500f;
     [SerializeField] LayerMask groundMask;
 
-    [Header("Shrine Spawning")]
-    [SerializeField] int shrineCount = 3;
-    [SerializeField] ShrineObject[] shrines;
+    [Header("")]
+    [SerializeField] LandmarkSO[] landmarks;
 
     [Header("Ambience")]
     [SerializeField] Material skybox;
@@ -24,32 +21,14 @@ public class RegionSO : ScriptableObject
     [SerializeField] float regionAmbienceVolume = 0.05f;
 
     public string RegionName => regionName;
-    public int RoomCount => rooms.Length;
 
-    public RoomObject SpawnRoom(int roomIndex, Vector3 position, System.Random rng)
+    public GameObject SpawnRegion()
     {
-        RoomObject prefab = rooms[rng.Next(rooms.Length)];
-        return Instantiate(prefab, position, Quaternion.identity);
-    }
+        GameObject regionBaseObj = Instantiate(regionBase, Vector3.zero, Quaternion.identity);
 
-    public void SpawnShrines(RoomObject room, System.Random rng)
-    {
-        int count = shrines.Length > 0 ? shrineCount : 0;
-        float rayHeight = 50f;
-        for (int i = 0; i < count; i++)
-        {
-            float angle = (float)rng.NextDouble() * Mathf.PI * 2f;
-            float distance = Mathf.Sqrt((float)rng.NextDouble()) * regionRadius;
+        // Generate landmarks
 
-            Vector3 offset = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * distance;
-            Vector3 origin = room.transform.position + offset + Vector3.up * rayHeight;
-
-            if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, rayHeight * 2f, groundMask))
-            {
-                ShrineObject prefab = shrines[rng.Next(shrines.Length)];
-                Instantiate(prefab, hit.point, Quaternion.identity, room.transform);
-            }
-        }
+        return regionBaseObj;
     }
 
     public void SetRegionAmbience()

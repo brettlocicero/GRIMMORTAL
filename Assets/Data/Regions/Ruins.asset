@@ -10,18 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 213ae3b51ecc54cf2bb5e6d30cd6ac54, type: 3}
-  m_Name: Deadwastes
+  m_Name: Ruins
   m_EditorClassIdentifier: Assembly-CSharp::RegionSO
-  regionName: Deadwastes
-  rooms:
-  - {fileID: 589837623608934802, guid: 9bc698730a7010147bff852c1d14cb83, type: 3}
-  regionRadius: 500
+  regionName: Ruins
+  regionBase: {fileID: 7851273322511905706, guid: f9f96f9afaa6b5b40938191e090f316b, type: 3}
+  radius: 1500
   groundMask:
     serializedVersion: 2
     m_Bits: 256
-  shrineCount: 20
-  shrines:
-  - {fileID: 2405955700742310465, guid: 6f09725e5bb26f041bbcda0cd9366d8e, type: 3}
+  landmarks: []
   skybox: {fileID: 2100000, guid: b83849c4866e093419a13d4e9a89c1c7, type: 2}
   ambientSkyColor: {r: 0.412, g: 0.412, b: 0.412, a: 1}
   fogColor: {r: 0, g: 0, b: 0, a: 1}

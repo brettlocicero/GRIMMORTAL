@@ -1,5 +1,6 @@
 using System.Collections;
 using TMPro;
+using Unity.Burst.Intrinsics;
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
@@ -21,10 +22,8 @@ public class RegionGenerator : MonoBehaviour
     [SerializeField] TextMeshProUGUI regionInfoText;
 
     RegionSO currentRegion;
-    RoomObject currentRoom;
-    Transform landmarkParent;
+    GameObject regionObject;
     System.Random rng;
-    int roomIndex = 0;
     int seed;
 
     AudioSource audioSource;
@@ -61,34 +60,8 @@ public class RegionGenerator : MonoBehaviour
         hubObjects.SetActive(false);
 
         currentRegion = region;
-        roomIndex = 0;
-
-        SpawnRoom();
-        region.SetRegionAmbience();
-    }
-
-    public void SpawnNextRoom()
-    {
-        StartCoroutine(SpawnNextRoomWorker());
-    }
-
-    IEnumerator SpawnNextRoomWorker()
-    {
-        PlayTransitionFX();
-
-        yield return new WaitForSeconds(1f);
-
-        roomIndex++;
-        SpawnRoom();
-    }
-
-    void SpawnRoom()
-    {
-        if (currentRoom)
-            Destroy(currentRoom.gameObject);
-
-        currentRoom = currentRegion.SpawnRoom(roomIndex, transform.position, rng);
-        currentRegion.SpawnShrines(currentRoom, rng);
+        regionObject = currentRegion.SpawnRegion();
+        currentRegion.SetRegionAmbience();
     }
 
     void PlayTransitionFX()
@@ -104,8 +77,8 @@ public class RegionGenerator : MonoBehaviour
 
     public void ReturnToHub()
     {
-        if (currentRoom)
-            Destroy(currentRoom.gameObject);
+        if (regionObject) 
+            Destroy(regionObject);
 
         hubObjects.SetActive(true);
         hubRegion.SetRegionAmbience();
