@@ -3,7 +3,11 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
 public class RigidbodyEnemyMovement : EnemyMovement
 {
-    enum MoveMode { Idle, Seeking, Fleeing }
+    enum MoveMode { Idle, Seeking, Fleeing, Strafing }
+
+    [Header("Strafe Noise")]
+    [SerializeField] float noiseFrequency = 0.5f;
+    [SerializeField] float radialNoiseWeight = 0.5f;
 
     [Header("Movement")]
     [SerializeField] float moveSpeed = 3.5f;
@@ -19,12 +23,21 @@ public class RigidbodyEnemyMovement : EnemyMovement
     Rigidbody rb;
     Vector3 focusPoint;
     MoveMode moveMode = MoveMode.Idle;
+    float noiseSeed;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
         rb.interpolation = RigidbodyInterpolation.Interpolate;
         rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+
+        noiseSeed = Random.value * 100f;
+    }
+
+    public override void Strafe(Vector3 position)
+    {
+        focusPoint = position;
+        moveMode = MoveMode.Strafing;
     }
 
     public override void MoveTo(Vector3 destination)
@@ -102,7 +115,23 @@ public class RigidbodyEnemyMovement : EnemyMovement
         if (moveMode == MoveMode.Seeking)
             return toFocus.normalized;
 
+        if (moveMode == MoveMode.Strafing)
+            return GetStrafeDirection(toFocus);
+
         return toFocus.sqrMagnitude > 0.001f ? -toFocus.normalized : transform.right;
+    }
+
+    Vector3 GetStrafeDirection(Vector3 toFocus)
+    {
+        Vector3 toward = toFocus.normalized;
+        Vector3 side = Vector3.Cross(Vector3.up, toward);
+
+        return side * Noise(0f) + Noise(100f) * radialNoiseWeight * toward;
+    }
+
+    float Noise(float offset)
+    {
+        return (Mathf.PerlinNoise(noiseSeed + offset, Time.time * noiseFrequency) - 0.5f) * 2f;
     }
 
     Vector3 GetSeparationDirection()

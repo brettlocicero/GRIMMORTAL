@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 213ae3b51ecc54cf2bb5e6d30cd6ac54, type: 3}
+  m_Name: Deadwastes
+  m_EditorClassIdentifier: Assembly-CSharp::RegionSO
+  regionName: Deadwastes
+  rooms:
+  - {fileID: 589837623608934802, guid: 9bc698730a7010147bff852c1d14cb83, type: 3}
+  regionRadius: 500
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 256
+  shrineCount: 20
+  shrines:
+  - {fileID: 2405955700742310465, guid: 6f09725e5bb26f041bbcda0cd9366d8e, type: 3}
+  skybox: {fileID: 2100000, guid: b83849c4866e093419a13d4e9a89c1c7, type: 2}
+  ambientSkyColor: {r: 0.412, g: 0.412, b: 0.412, a: 1}
+  fogColor: {r: 0, g: 0, b: 0, a: 1}
+  sunColor: {r: 0.624, g: 0.624, b: 0.624, a: 1}
+  regionAmbience: {fileID: 8300000, guid: e823b14a8f088ad4eae99b27b09a70f9, type: 3}
+  regionAmbienceVolume: 0.05

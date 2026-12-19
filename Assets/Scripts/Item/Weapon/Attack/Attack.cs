@@ -6,7 +6,7 @@ public class Attack
     public string attackName;
     public AnimationClip animationClip;
     public AttackDirection direction;
-    // public PlayerProjectile projectile;
+    public PlayerProjectile projectile;
     public float projectileForce = 50f;
     public bool useHitbox = true;
 
@@ -21,4 +21,5 @@ public class Attack
     public float maxChargeTime = 0f;
     public float chargeSpeed = 0.2f;
     public float chargeDamageMultiplier = 2f;
+    [Range(0f, 1f)] public float projectileChargeThreshold = 0f;
 }

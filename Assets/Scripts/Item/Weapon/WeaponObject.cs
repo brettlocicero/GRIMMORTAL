@@ -12,7 +12,10 @@ public class WeaponObject : ItemObject
     [SerializeField] HandPlacement handPlacement;
     [SerializeField] Animation attackAnimation;
     [SerializeField] Transform hitSpot;
-    [SerializeField] SigilInventory sigilInventory;
+    [SerializeField] PlayerInventory playerInventory;
+
+    [Header("VFX")]
+    [SerializeField] ParticleSystem attackParticles;
 
     bool inAttack = false;
     bool isBlocking = false;
@@ -22,13 +25,14 @@ public class WeaponObject : ItemObject
     WeaponContext passiveContext;
     float attackTimer = 0f;
     int comboIndex = 0;
+    float chargeTime = 0f;
 
     AudioSource audioSource;
     CinemachineShakeManager cinemachineShake;
 
-    float chargeTime = 0f;
-
     public bool IsBlocking => isBlocking;
+
+    InputAction AttackKey => handPlacement == HandPlacement.Right ? InputManager.Actions.Player.Attack1 : InputManager.Actions.Player.Attack2;
 
     protected override void Start()
     {
@@ -78,10 +82,9 @@ public class WeaponObject : ItemObject
         attackTimer += Time.deltaTime;
 
         stats.AttackRate = weapon.attackRate;
-        sigilInventory.Trigger(SigilTrigger.Passive, passiveContext);
+        playerInventory.Trigger(AttackEvent.Passive, passiveContext);
 
-        InputAction key = handPlacement.Equals(HandPlacement.Right) ? InputManager.Actions.Player.Attack1 : InputManager.Actions.Player.Attack2;
-        bool pressedAttack = key.WasPressedThisFrame();
+        bool pressedAttack = AttackKey.WasPressedThisFrame();
         bool ready = attackTimer >= stats.AttackRate;
 
         if (pressedAttack && ready && CanAttack())
@@ -107,12 +110,14 @@ public class WeaponObject : ItemObject
         float chargePercent = attack.maxChargeTime > 0f ? chargeTime / attack.maxChargeTime : 0f;
         weaponContext.Damage = attack.damage * Mathf.Lerp(1f, attack.chargeDamageMultiplier, chargePercent) * stats.DamageMultiplier;
 
-        sigilInventory.Trigger(SigilTrigger.OnAttack, weaponContext);
+        playerInventory.Trigger(AttackEvent.OnAttack, weaponContext);
 
         cinemachineShake.ShakeCamera(attack.camShakeIntensity, attack.camShakeDuration, 0.5f, 80f);
         PlayAttackAudio();
 
-        // if (attack.projectile) LaunchProjectile(attack);
+        if (attackParticles) attackParticles.Play();
+
+        if (attack.projectile && chargePercent >= attack.projectileChargeThreshold) LaunchProjectile(attack, weaponContext);
         if (attack.useHitbox) TriggerAttackHitbox(attack, weaponContext);
 
         inAttack = false;
@@ -126,8 +131,7 @@ public class WeaponObject : ItemObject
 
         while (charging || state.time < attack.attackDelay)
         {
-            InputAction key = handPlacement.Equals(HandPlacement.Right) ? InputManager.Actions.Player.Attack1 : InputManager.Actions.Player.Attack2;
-            charging = charging && chargeTime < attack.maxChargeTime && key.IsPressed();
+            charging = charging && chargeTime < attack.maxChargeTime && AttackKey.IsPressed();
 
             if (charging)
             {
@@ -147,13 +151,11 @@ public class WeaponObject : ItemObject
         state.speed = 1f;
     }
 
-    // void LaunchProjectile(Attack attack)
-    // {
-    //     PlayerProjectile projectile = Instantiate(attack.projectile, hitSpot.position, hitSpot.rotation);
-
-    //     projectile.GetComponent<Rigidbody>().AddForce(cameraTransform.forward * attack.projectileForce, ForceMode.Impulse);
-    //     projectile.Init(attack);
-    // }
+    void LaunchProjectile(Attack attack, WeaponContext weaponContext)
+    {
+        PlayerProjectile projectile = Instantiate(attack.projectile, hitSpot.position, hitSpot.rotation);
+        projectile.Init(weaponContext.Damage, attack.stunTime, cameraTransform.forward * attack.projectileForce);
+    }
 
     void TriggerAttackHitbox(Attack attack, WeaponContext weaponContext)
     {
@@ -177,8 +179,7 @@ public class WeaponObject : ItemObject
 
     void DamageEnemies(Attack attack, WeaponContext weaponContext)
     {
-        // Runs before damage so OnHit Sigils can still modify it
-        sigilInventory.Trigger(SigilTrigger.OnHit, weaponContext);
+        playerInventory.Trigger(AttackEvent.OnHit, weaponContext);
 
         List<EnemyAI> killedEnemies = new();
 
@@ -193,7 +194,7 @@ public class WeaponObject : ItemObject
         weaponContext.KilledEnemies = killedEnemies.ToArray();
 
         if (killedEnemies.Count > 0)
-            sigilInventory.Trigger(SigilTrigger.OnKill, weaponContext);
+            playerInventory.Trigger(AttackEvent.OnKill, weaponContext);
     }
 
     IEnumerator HitstopWorker(string clipName, float duration)

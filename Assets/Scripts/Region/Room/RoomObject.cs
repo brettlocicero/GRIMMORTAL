@@ -1,48 +1,115 @@
-using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class RoomObject : MonoBehaviour
 {
-    [Header("Connectors")]
-    [SerializeField] Transform north;
-    [SerializeField] Transform south;
-    [SerializeField] Transform east;
-    [SerializeField] Transform west;
+    [Header("Enemies")]
+    [SerializeField] EnemyAI[] enemyPrefabs;
+    [SerializeField] int maxAlive = 30;
 
     [Header("Spawning")]
-    [SerializeField] Transform[] spawnPoints;
+    [SerializeField] float spawnRadius = 25f;
+    [SerializeField] LayerMask groundMask;
+    [SerializeField] float rayHeight = 50f;
+    [SerializeField] float spawnInterval = 0.4f;
 
-    [SerializeField] BoxCollider[] bounds;
+    [Header("Threat Budget")]
+    [SerializeField] float startBudget = 5f;
+    [SerializeField] float endBudget = 60f;
+    [SerializeField] float rampDuration = 300f;
+    [SerializeField, Range(0f, 1f)] float refillThreshold = 0.4f;
+    [SerializeField] float threatStepTime = 60f;
 
-    public BoxCollider[] Bounds => bounds;
-    public bool Unlocked { get; set; }
-    public Transform[] SpawnPoints => spawnPoints;
+    Transform player;
+    bool spawning;
+    bool refilling;
+    float elapsed;
+    float spawnTimer;
+    int alive;
+    int aliveThreat;
 
-    public Transform[] GetConnectors()
+    void Start()
     {
-        return new Transform[] { north, south, east, west };
+        player = FindAnyObjectByType<PlayerState>().transform;
+        StartEnemySpawning();
     }
 
-    public void SnapTo(Transform connector)
+    void Update()
     {
-        Transform[] connectors = GetConnectors();
-        List<Transform> available = new();
+        if (spawning)
+            HandleSpawning();
+    }
 
-        foreach (Transform exit in connectors)
+    public void StartEnemySpawning()
+    {
+        elapsed = 0f;
+        spawnTimer = 0f;
+        alive = 0;
+        aliveThreat = 0;
+        spawning = true;
+    }
+
+    void HandleSpawning()
+    {
+        elapsed += Time.deltaTime;
+        spawnTimer += Time.deltaTime;
+
+        if (spawnTimer >= spawnInterval)
         {
-            if (exit)
-                available.Add(exit);
+            spawnTimer = 0f;
+            TrySpawn();
         }
-
-        Transform entry = available[Random.Range(0, available.Count)];
-
-        transform.rotation = connector.rotation * Quaternion.Euler(0f, 180f, 0f) * Quaternion.Inverse(entry.rotation) * transform.rotation;
-        transform.position += connector.position - entry.position;
     }
 
-    public void SnapTo(Transform connector, Transform entry)
+    void TrySpawn()
     {
-        transform.rotation = connector.rotation * Quaternion.Euler(0f, 180f, 0f) * Quaternion.Inverse(entry.rotation) * transform.rotation;
-        transform.position += connector.position - entry.position;
+        float budget = Mathf.Lerp(startBudget, endBudget, elapsed / rampDuration);
+
+        // Start a new wave once the player has cleared most of the threat
+        if (aliveThreat <= budget * refillThreshold)
+            refilling = true;
+
+        EnemyAI prefab = refilling && alive < maxAlive ? PickEnemy(budget) : null;
+
+        // Nothing fits anymore, so the wave is done
+        if (prefab)
+            Spawn(prefab);
+
+        else
+            refilling = false;
+    }
+
+    // Stronger enemies unlock as time passes, and only what fits the remaining budget is picked
+    EnemyAI PickEnemy(float budget)
+    {
+        int unlockedThreat = 1 + (int)(elapsed / threatStepTime);
+
+        EnemyAI[] options = enemyPrefabs
+            .Where(enemy => enemy.Threat <= unlockedThreat && aliveThreat + enemy.Threat <= budget)
+            .ToArray();
+
+        return options.Length > 0 ? options[Random.Range(0, options.Length)] : null;
+    }
+
+    void Spawn(EnemyAI prefab)
+    {
+        Vector2 circle = Random.insideUnitCircle.normalized * spawnRadius;
+        Vector3 origin = player.position + new Vector3(circle.x, rayHeight, circle.y);
+
+        if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, rayHeight * 2f, groundMask))
+        {
+            Vector3 spawnPoint = hit.point + Vector3.up * 3f;
+            EnemyAI enemy = Instantiate(prefab, spawnPoint, Quaternion.identity, transform);
+            enemy.OnEnemyKilled += HandleEnemyKilled;
+
+            alive++;
+            aliveThreat += enemy.Threat;
+        }
+    }
+
+    void HandleEnemyKilled(EnemyAI enemy)
+    {
+        alive--;
+        aliveThreat -= enemy.Threat;
     }
 }

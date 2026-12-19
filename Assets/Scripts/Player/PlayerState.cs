@@ -1,5 +1,5 @@
+using System;
 using DG.Tweening;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,23 +7,22 @@ public class PlayerState : MonoBehaviour
 {
     public static PlayerState Instance;
 
-    [SerializeField] int maxHealth = 100;
+    [SerializeField] int maxHealth = 4;
 
     [Header("UI References")]
-    [SerializeField] TextMeshProUGUI healthText;
-    [SerializeField] Transform healthRect;
+    [SerializeField] HealthChunkUI[] healthChunkUIs;
     [SerializeField] Image damageScreenRect;
 
     [Header("Damage Flash")]
     [SerializeField, Range(0f, 1f)] float flashAlpha = 0.4f;
     [SerializeField] float flashDuration = 0.3f;
 
+    public static Action OnPlayerDied;
     PlayerCurrency playerCurrency;
-
     int health;
-    bool isDead;
 
     public int Health => health;
+    public bool IsDead => health <= 0;
 
     void Awake()
     {
@@ -42,34 +41,31 @@ public class PlayerState : MonoBehaviour
 
     public void Damage(int amount)
     {
-        if (!isDead)
+        if (!IsDead)
         {
             health = Mathf.Max(0, health - amount);
+            RunStats.Instance.DamageTaken += amount;
             UpdateHealthUI();
             PlayDamageFX();
 
-            if (health <= 0)
-                Die();
+            if (IsDead)
+                OnPlayerDied?.Invoke();
         }
     }
 
-    void Die()
+    public void ResetHealth()
     {
-        isDead = true;
-        // RegionGenerator.Instance.ReturnToHub();
-    }
-
-    public void Revive()
-    {
-        isDead = false;
         health = maxHealth;
         UpdateHealthUI();
     }
 
     void UpdateHealthUI()
     {
-        healthText.SetText("{0} / {1}", (float)health, (float)maxHealth);
-        healthRect.localScale = new Vector3((float)health / maxHealth, 1f, 1f);
+        for (int i = 0; i < maxHealth; i++)
+        {
+            healthChunkUIs[i].gameObject.SetActive(i < maxHealth);
+            healthChunkUIs[i].SetHealthChunkStatus(i < health);
+        }
     }
 
     void PlayDamageFX()
@@ -88,5 +84,10 @@ public class PlayerState : MonoBehaviour
     public void AddCurrency(int amount)
     {
         playerCurrency.AddCurrency(amount);
+    }
+
+    public bool TrySpendCurrency(int amount)
+    {
+        return playerCurrency.TrySpend(amount);
     }
 }

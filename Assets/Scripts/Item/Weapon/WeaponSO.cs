@@ -15,21 +15,4 @@ public class WeaponSO : ItemSO
     public AudioClip attackSound;
     public AudioClip contactSound;
     public Vector2 attackSoundPitchRange;
-
-    [Header("Block")]
-    [Range(0f, 100f)] public float blockProtectionPercent = 50f;
-
-    public (float, float) GetDamageRange()
-    {
-        float minDmg = Mathf.Infinity;
-        float maxDmg = Mathf.NegativeInfinity;
-
-        foreach (Attack attack in attacks)
-        {
-            minDmg = Mathf.Min(attack.damage, minDmg);
-            maxDmg = Math.Max(attack.damage, maxDmg);
-        }
-
-        return (minDmg, maxDmg);
-    }
 }

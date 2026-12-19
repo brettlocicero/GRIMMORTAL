@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public class EnemyAI : MonoBehaviour
@@ -21,12 +22,25 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] Animator animator;
     [SerializeField] float hitAnimationLength = 0.5f;
 
-    [Header("FX & Audio")]
+    [Header("VFX")]
     [SerializeField] ParticleSystem[] hitVFXParticles;
     [SerializeField] AudioClip hitSFX;
     [SerializeField] GameObject deathVFXPrefab;
     [SerializeField] AudioClip deathSFX;
     [SerializeField] AudioSource audioSource;
+
+    [Header("Appearance")]
+    [SerializeField] bool randomizeSelf = false;
+    [SerializeField] GameObject[] possibleRandomParts;
+
+    [Header("Hit Flash")]
+    [SerializeField] Material flashMaterial;
+    [SerializeField] float flashDuration = 0.08f;
+
+    MeshRenderer[] renderers;
+    Material[][] originalMaterials;
+    Material[][] flashMaterials;
+    Coroutine flashRoutine;
 
     PlayerState target;
     float currentHealth;
@@ -42,11 +56,13 @@ public class EnemyAI : MonoBehaviour
     void Awake()
     {
         currentHealth = maxHealth;
+        CacheMaterials();
     }
 
     void Start()
     {
         target = PlayerState.Instance;
+        RandomizeSelf();
     }
 
     void Update()
@@ -82,7 +98,10 @@ public class EnemyAI : MonoBehaviour
         else if (tooFar)
             movement.MoveTo(targetPosition);
 
-        else if (!attack.AttacksWhileMoving)
+        else if (attack.AttacksWhileMoving)
+            movement.Strafe(targetPosition);
+
+        else
             movement.Stop();
 
         bool canAttackHere = !tooFar && (attack.AttacksWhileMoving || !tooClose);
@@ -98,7 +117,8 @@ public class EnemyAI : MonoBehaviour
         if (!isDead)
         {
             UIManager.Instance.DisplayDamageNumber(transform, hitPoint, damage);
-
+            RunStats.Instance.DamageDealt += damage;
+            
             currentHealth -= damage;
             killed = currentHealth <= 0f;
 
@@ -154,6 +174,8 @@ public class EnemyAI : MonoBehaviour
 
     void PlayHitFX()
     {
+        Flash();
+
         if (audioSource && hitSFX)
             audioSource.PlayOneShot(hitSFX);
 
@@ -188,5 +210,62 @@ public class EnemyAI : MonoBehaviour
 
             Destroy(deathFX, 10f);
         }
+    }
+
+    void RandomizeSelf()
+    {
+        if (randomizeSelf)
+        {
+            transform.localScale *= UnityEngine.Random.Range(0.9f, 1.1f);
+            foreach (GameObject part in possibleRandomParts)
+            {
+                if (UnityEngine.Random.value <= 0.2f)
+                {
+                    part.SetActive(false);
+                }
+            }
+        }
+    }
+
+    void CacheMaterials()
+    {
+        renderers = GetComponentsInChildren<MeshRenderer>();
+        originalMaterials = new Material[renderers.Length][];
+        flashMaterials = new Material[renderers.Length][];
+
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            originalMaterials[i] = renderers[i].sharedMaterials;
+
+            flashMaterials[i] = new Material[originalMaterials[i].Length];
+            Array.Fill(flashMaterials[i], flashMaterial);
+        }
+    }
+
+    void Flash()
+    {
+        if (flashMaterial)
+        {
+            if (flashRoutine != null)
+                StopCoroutine(flashRoutine);
+
+            flashRoutine = StartCoroutine(FlashRoutine());
+        }
+    }
+
+    IEnumerator FlashRoutine()
+    {
+        SetMaterials(flashMaterials);
+
+        yield return new WaitForSeconds(flashDuration);
+
+        SetMaterials(originalMaterials);
+        flashRoutine = null;
+    }
+
+    void SetMaterials(Material[][] materials)
+    {
+        for (int i = 0; i < renderers.Length; i++)
+            renderers[i].sharedMaterials = materials[i];
     }
 }

@@ -2963,6 +2963,14 @@ MonoBehaviour:
   deathVFXPrefab: {fileID: 2375243330899510526, guid: 7944ca2ccc7a30b47b7b2b94e82384e4, type: 3}
   deathSFX: {fileID: 8300000, guid: fd1311da168b8584f978ba8bd054e726, type: 3}
   audioSource: {fileID: 7679946380430543039}
+  randomizeSelf: 1
+  possibleRandomParts:
+  - {fileID: 3249037454605036122}
+  - {fileID: 5465883793292108570}
+  - {fileID: 8393182428365688083}
+  - {fileID: 3978225930237023356}
+  flashMaterial: {fileID: 2100000, guid: 45e9341dc2525cb4bacda1aadfb7090c, type: 2}
+  flashDuration: 0.15
 --- !u!114 &4943892545165527718
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2975,7 +2983,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb6e908be8f29fa41af6b4c6ee2cd476, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RigidbodyEnemyMovement
-  moveSpeed: 8
+  noiseFrequency: 0.5
+  radialNoiseWeight: 0.5
+  moveSpeed: 14
   rotationSpeed: 5
   stoppingDistance: 2
   ignoreMovementRotation: 0
@@ -3007,7 +3017,7 @@ MonoBehaviour:
   playerLayerMask:
     serializedVersion: 2
     m_Bits: 128
-  damage: 10
+  damage: 1
   hitTime: 0.6666667
   duration: 1.25
 --- !u!54 &7540113765672842631
@@ -3036,7 +3046,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 1
   m_Constraints: 112
-  m_CollisionDetection: 1
+  m_CollisionDetection: 2
 --- !u!136 &8274500225571209933
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -3352,7 +3362,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &189306909609300504
 Transform:
   m_ObjectHideFlags: 0
@@ -3761,7 +3771,7 @@ GameObject:
   - component: {fileID: 952576302518915288}
   - component: {fileID: 8664423147698916359}
   m_Layer: 0
-  m_Name: Cube
+  m_Name: Skeleton Fodder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4676,7 +4686,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &3432198401791266996
 Transform:
   m_ObjectHideFlags: 0
