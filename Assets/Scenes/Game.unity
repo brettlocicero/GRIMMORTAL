@@ -3095,6 +3095,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponObject
   item: {fileID: 11400000, guid: 9442afe6ba5c01142a890c940bbe37b9, type: 2}
   movementAnimator: {fileID: 1717755311}
+  sprintRotation: {x: 0, y: 0, z: 0}
+  sprintLerpSpeed: 8
   handPlacement: 1
   attackAnimation: {fileID: 203751632}
   hitSpot: {fileID: 1843475689}
@@ -19163,6 +19165,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponObject
   item: {fileID: 11400000, guid: 9dd360f5accbb744784fb563b1a73c0f, type: 2}
   movementAnimator: {fileID: 3233686589392698872}
+  sprintRotation: {x: 10, y: -10, z: 0}
+  sprintLerpSpeed: 8
   handPlacement: 1
   attackAnimation: {fileID: 3797008671422118849}
   hitSpot: {fileID: 7453685442814268844}
@@ -21733,6 +21737,7 @@ MonoBehaviour:
   cinemachineCam: {fileID: 2805067767460663181}
   audioSource: {fileID: 1849080657263785585}
   moveSpeed: 14
+  sprintSpeed: 22
   gravity: -40
   jumpHeight: 3
   airControl: 2

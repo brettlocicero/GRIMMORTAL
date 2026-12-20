@@ -64,7 +64,7 @@ public class WeaponObject : ItemObject
 
     bool CanAttack()
     {
-        return !(inAttack || isBlocking || IsBusy());
+        return !(inAttack || isBlocking || IsBusy() || playerController.IsSprinting);
     }
 
     WeaponContext CreateWeaponContext(Attack attack)
