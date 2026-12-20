@@ -6,4 +6,5 @@ public class ItemSO : ScriptableObject
     public string itemName;
     [TextArea] public string description;
     public Sprite icon;
+    public int maxStack = 1;
 }

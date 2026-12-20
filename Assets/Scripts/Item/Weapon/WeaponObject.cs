@@ -12,7 +12,7 @@ public class WeaponObject : ItemObject
     [SerializeField] HandPlacement handPlacement;
     [SerializeField] Animation attackAnimation;
     [SerializeField] Transform hitSpot;
-    [SerializeField] PlayerInventory playerInventory;
+    [SerializeField] RingInventory ringInventory;
 
     [Header("VFX")]
     [SerializeField] ParticleSystem attackParticles;
@@ -82,7 +82,7 @@ public class WeaponObject : ItemObject
         attackTimer += Time.deltaTime;
 
         stats.AttackRate = weapon.attackRate;
-        playerInventory.Trigger(AttackEvent.Passive, passiveContext);
+        ringInventory.Trigger(AttackEvent.Passive, passiveContext);
 
         bool pressedAttack = AttackKey.WasPressedThisFrame();
         bool ready = attackTimer >= stats.AttackRate;
@@ -110,7 +110,7 @@ public class WeaponObject : ItemObject
         float chargePercent = attack.maxChargeTime > 0f ? chargeTime / attack.maxChargeTime : 0f;
         weaponContext.Damage = attack.damage * Mathf.Lerp(1f, attack.chargeDamageMultiplier, chargePercent) * stats.DamageMultiplier;
 
-        playerInventory.Trigger(AttackEvent.OnAttack, weaponContext);
+        ringInventory.Trigger(AttackEvent.OnAttack, weaponContext);
 
         cinemachineShake.ShakeCamera(attack.camShakeIntensity, attack.camShakeDuration, 0.5f, 80f);
         PlayAttackAudio();
@@ -179,7 +179,7 @@ public class WeaponObject : ItemObject
 
     void DamageEnemies(Attack attack, WeaponContext weaponContext)
     {
-        playerInventory.Trigger(AttackEvent.OnHit, weaponContext);
+        ringInventory.Trigger(AttackEvent.OnHit, weaponContext);
 
         List<EnemyAI> killedEnemies = new();
 
@@ -194,7 +194,7 @@ public class WeaponObject : ItemObject
         weaponContext.KilledEnemies = killedEnemies.ToArray();
 
         if (killedEnemies.Count > 0)
-            playerInventory.Trigger(AttackEvent.OnKill, weaponContext);
+            ringInventory.Trigger(AttackEvent.OnKill, weaponContext);
     }
 
     IEnumerator HitstopWorker(string clipName, float duration)
