@@ -3,6 +3,7 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
+[Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
 public class PlayerState : MonoBehaviour
 {
     public static PlayerState Instance;

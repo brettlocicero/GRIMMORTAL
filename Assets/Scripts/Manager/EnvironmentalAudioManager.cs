@@ -1,6 +1,7 @@
 using DG.Tweening;
 using UnityEngine;
 
+[Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
 public class EnvironmentalAudioManager : MonoBehaviour
 {
     public static EnvironmentalAudioManager Instance;

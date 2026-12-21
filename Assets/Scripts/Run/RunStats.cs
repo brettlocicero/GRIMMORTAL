@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+[Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
 public class RunStats : MonoBehaviour
 {
     public static RunStats Instance;

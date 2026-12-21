@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
 public static class InputManager
 {
     public static PlayerInputActions Actions;
