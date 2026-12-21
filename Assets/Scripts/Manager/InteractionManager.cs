@@ -11,6 +11,7 @@ public class InteractionManager : MonoBehaviour
     [SerializeField] LayerMask interactionLayerMask;
 
     [Header("UI")]
+    [SerializeField] CanvasGroup canvasGroup;
     [SerializeField] TMP_Text hoverText;
 
     Transform cam;
@@ -37,6 +38,7 @@ public class InteractionManager : MonoBehaviour
         IInteractable interactable = GetInteractable();
 
         hoverText.gameObject.SetActive(interactable != null);
+        canvasGroup.alpha = interactable != null ? 1f : 0f;
 
         if (interactable != null)
         {
