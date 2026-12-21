@@ -11,6 +11,7 @@ public class PlayerController : MonoBehaviour
 
     [Header("Movement")]
     [SerializeField] float moveSpeed = 5f;
+    [SerializeField] float sprintSpeed = 8f;
     [SerializeField] float gravity = -30f;
     [SerializeField] float jumpHeight = 1.5f;
 
@@ -66,12 +67,14 @@ public class PlayerController : MonoBehaviour
     float currentTilt;
 
     bool isDashing;
-    float dashTimer;
+    bool isSprinting;
+
     float dashCooldownTimer;
     Vector3 dashDirection;
 
     public bool SensitivityLocked { get; set; }
     public bool MovementLocked { get; set; }
+    public bool IsSprinting => isSprinting;    float dashTimer;
 
     void Awake()
     {
@@ -104,6 +107,8 @@ public class PlayerController : MonoBehaviour
         if (MovementLocked) moveInput = Vector2.zero;
         if (SensitivityLocked) lookInput = Vector2.zero;
 
+        isSprinting = InputManager.Actions.Player.Sprint.IsPressed() && moveInput.y > 0.1f && !isDashing;
+        
         bool dashPressed = InputManager.Actions.Player.Dash.WasPressedThisFrame();
         bool canDash = dashPressed && !isDashing && !MovementLocked && dashCooldownTimer <= 0f;
         if (canDash)
@@ -199,8 +204,9 @@ public class PlayerController : MonoBehaviour
         if (grounded)
             verticalVelocity = -groundStickVelocity;
 
-        Vector3 inputVelocity = (transform.right * moveInput.x + transform.forward * moveInput.y) * moveSpeed;
-
+        float speed = isSprinting ? sprintSpeed : moveSpeed;
+        Vector3 inputVelocity = (transform.right * moveInput.x + transform.forward * moveInput.y) * speed;
+        
         // Grounded follows input directly, airborne keeps momentum and only drifts toward input
         horizontalVelocity = grounded
             ? inputVelocity

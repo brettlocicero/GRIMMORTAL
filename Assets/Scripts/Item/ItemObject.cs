@@ -8,15 +8,20 @@ public class ItemObject : MonoBehaviour
     [Header("Item References")]
     [SerializeField] Animator movementAnimator;
 
+    [Header("Sprint")]
+    [SerializeField] Vector3 sprintRotation;
+    [SerializeField] float sprintLerpSpeed = 8f;
+
     CharacterController playerCC;
     protected PlayerController playerController;
     protected Transform cameraTransform;
 
     float movementVelocity = 0f;
     float currentMovement = 0f;
-    
+
     Vector3 baseLocalPosition;
     Quaternion baseLocalRotation;
+    Quaternion sprintOffset = Quaternion.identity;
 
     protected Vector3 posOffset = Vector3.zero;
     protected Quaternion rotOffset = Quaternion.identity;
@@ -56,7 +61,10 @@ public class ItemObject : MonoBehaviour
 
     void HandleItemPositionAndRotation()
     {
+        Quaternion targetSprintOffset = playerController.IsSprinting ? Quaternion.Euler(sprintRotation) : Quaternion.identity;
+        sprintOffset = Quaternion.Slerp(sprintOffset, targetSprintOffset, Time.deltaTime * sprintLerpSpeed);
+
         transform.localPosition = baseLocalPosition + posOffset;
-        transform.localRotation = baseLocalRotation * rotOffset;
+        transform.localRotation = baseLocalRotation * rotOffset * sprintOffset;
     }
 }

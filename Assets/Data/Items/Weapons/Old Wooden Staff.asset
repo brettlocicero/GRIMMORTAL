@@ -15,6 +15,7 @@ MonoBehaviour:
   itemName: Old Wooden Staff
   description: 
   icon: {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
+  maxStack: 1
   attacks:
   - attackName: Cast
     animationClip: {fileID: 7400000, guid: c614d88d09b5d1f4692d018a791dffc0, type: 2}
@@ -27,9 +28,12 @@ MonoBehaviour:
     stunTime: 0.15
     camShakeIntensity: 2
     camShakeDuration: 0.2
+    maxChargeTime: 0
+    chargeSpeed: 0.2
+    chargeDamageMultiplier: 2
+    projectileChargeThreshold: 0
   range: 30
   attackRate: 0.3
   attackSound: {fileID: 8300000, guid: 2ae383cdbabf12840a2ae18b532c0ea2, type: 3}
   contactSound: {fileID: 8300000, guid: c1109c8783b145544a54e6168f3bbd26, type: 3}
   attackSoundPitchRange: {x: 0.9, y: 1.1}
-  blockProtectionPercent: 50
