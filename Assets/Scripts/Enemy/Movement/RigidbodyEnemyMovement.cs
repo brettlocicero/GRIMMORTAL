@@ -25,38 +25,44 @@ public class RigidbodyEnemyMovement : EnemyMovement
     MoveMode moveMode = MoveMode.Idle;
     float noiseSeed;
 
+    const RigidbodyConstraints RotationLock = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+    const RigidbodyConstraints Anchored = RotationLock | RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionZ;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
         rb.interpolation = RigidbodyInterpolation.Interpolate;
-        rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+        rb.constraints = Anchored;
 
         noiseSeed = Random.value * 100f;
     }
 
     public override void Strafe(Vector3 position)
     {
-        focusPoint = position;
-        moveMode = MoveMode.Strafing;
+        SetMode(MoveMode.Strafing, position);
     }
 
     public override void MoveTo(Vector3 destination)
     {
-        focusPoint = destination;
-        moveMode = MoveMode.Seeking;
+        SetMode(MoveMode.Seeking, destination);
     }
 
     public override void MoveAwayFrom(Vector3 position)
     {
-        focusPoint = position;
-        moveMode = MoveMode.Fleeing;
+        SetMode(MoveMode.Fleeing, position);
     }
 
     public override void Stop()
     {
-        moveMode = MoveMode.Idle;
+        SetMode(MoveMode.Idle, focusPoint);
         rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
-        rb.angularVelocity = Vector3.zero;
+    }
+
+    void SetMode(MoveMode mode, Vector3 point)
+    {
+        moveMode = mode;
+        focusPoint = point;
+        rb.constraints = mode == MoveMode.Idle ? Anchored : RotationLock;
     }
 
     public override void Face(Vector3 position)
