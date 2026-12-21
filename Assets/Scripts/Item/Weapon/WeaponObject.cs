@@ -179,6 +179,7 @@ public class WeaponObject : ItemObject
 
     void DamageEnemies(Attack attack, WeaponContext weaponContext)
     {
+        HitmarkerUI.Instance.TriggerHitmarker();
         ringInventory.Trigger(AttackEvent.OnHit, weaponContext);
 
         List<EnemyAI> killedEnemies = new();

@@ -45,7 +45,10 @@ public class PlayerProjectile : MonoBehaviour
         bool isEnemy = hit.collider.TryGetComponent(out EnemyAI enemy);
 
         if (isEnemy && hitEnemies.Add(enemy))
+        {
             enemy.TakeDamage(damage, stunTime, AttackDirection.None, hit.point);
+            HitmarkerUI.Instance.TriggerHitmarker();
+        }
 
         if (!isEnemy || destroyOnHit)
             Stop();
