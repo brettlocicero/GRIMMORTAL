@@ -175,7 +175,7 @@ public class EnemyAI : MonoBehaviour
 
     void PlayHitFX()
     {
-        Flash();
+        // Flash();
 
         if (audioSource && hitSFX)
             audioSource.PlayOneShot(hitSFX);
