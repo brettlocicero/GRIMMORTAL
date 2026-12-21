@@ -43,10 +43,16 @@ public class PlayerController : MonoBehaviour
 
     [Header("Audio")]
     [SerializeField] AudioClip[] footstepSounds;
+    [SerializeField] AudioClip[] sprintFootstepSounds;
     [SerializeField] AudioClip jumpSound;
     [SerializeField] AudioClip landSound;
     [SerializeField] float landSoundVelocityThreshold = -4f;
     [SerializeField] float footstepInterval = 0.45f;
+    [SerializeField] float sprintFootstepInterval = 0.3f;
+
+    [Header("Sprint FOV")]
+    [SerializeField] float sprintFovIncrease = 10f;
+    [SerializeField] float fovSmoothSpeed = 8f;
 
     CharacterController controller;
 
@@ -69,17 +75,21 @@ public class PlayerController : MonoBehaviour
     bool isDashing;
     bool isSprinting;
 
+    float dashTimer;
     float dashCooldownTimer;
     Vector3 dashDirection;
 
+    float defaultFov;
+
     public bool SensitivityLocked { get; set; }
     public bool MovementLocked { get; set; }
-    public bool IsSprinting => isSprinting;    float dashTimer;
+    public bool IsSprinting => isSprinting;
 
     void Awake()
     {
         controller = GetComponent<CharacterController>();
 
+        defaultFov = cinemachineCam.Lens.FieldOfView;
         cameraDefaultPosition = cameraTransform.localPosition;
 
         Cursor.lockState = CursorLockMode.Locked;
@@ -94,6 +104,7 @@ public class PlayerController : MonoBehaviour
 
         HandleHeadBob();
         HandleHeadTilt();
+        HandleSprintFov();
 
         Look();
         Move();
@@ -240,6 +251,12 @@ public class PlayerController : MonoBehaviour
             audioSource.PlayOneShot(jumpSound);
     }
 
+    void HandleSprintFov()
+    {
+        float targetFov = isSprinting ? defaultFov + sprintFovIncrease : defaultFov;
+        cinemachineCam.Lens.FieldOfView = Mathf.Lerp(cinemachineCam.Lens.FieldOfView, targetFov, Time.deltaTime * fovSmoothSpeed);
+    }
+
     void HandleGroundSounds(bool grounded, float fallVelocity)
     {
         if (!grounded)
@@ -262,7 +279,7 @@ public class PlayerController : MonoBehaviour
             if (footstepTimer <= 0)
             {
                 PlayFootstep();
-                footstepTimer = footstepInterval;
+                footstepTimer = isSprinting ? sprintFootstepInterval : footstepInterval;
             }
         }
 
@@ -274,8 +291,10 @@ public class PlayerController : MonoBehaviour
 
     void PlayFootstep()
     {
-        if (footstepSounds.Length > 0)
-            audioSource.PlayOneShot(footstepSounds[Random.Range(0, footstepSounds.Length)]);
+        AudioClip[] sounds = isSprinting ? sprintFootstepSounds : footstepSounds;
+
+        if (sounds.Length > 0)
+            audioSource.PlayOneShot(sounds[Random.Range(0, sounds.Length)]);
     }
 
     void Look()
