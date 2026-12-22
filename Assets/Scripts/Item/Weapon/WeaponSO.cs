@@ -1,4 +1,4 @@
-using System;
+using System.Linq;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "WeaponSO", menuName = "Scriptable Objects/Items/WeaponSO")]
@@ -15,4 +15,11 @@ public class WeaponSO : ItemSO
     public AudioClip attackSound;
     public AudioClip contactSound;
     public Vector2 attackSoundPitchRange;
+
+    public override string GetStats()
+    {
+        string damage = string.Join(" / ", attacks.Select(attack => attack.damage));
+
+        return $"Damage: {damage}\nRange: {range}\nCooldown: {attackRate}s";
+    }
 }

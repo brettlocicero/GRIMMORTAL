@@ -5,6 +5,7 @@ public class LootInventoryUI : MonoBehaviour
     [SerializeField] LootInventory inventory;
     [SerializeField] InventorySlotUI slotPrefab;
     [SerializeField] Transform uiRoot;
+    [SerializeField] InfoPanelUI infoPanel;
 
     [Header("Toggle")]
     [SerializeField] CanvasGroup rootInventoryUI;
@@ -20,7 +21,7 @@ public class LootInventoryUI : MonoBehaviour
         for (int i = 0; i < slots.Length; i++)
         {
             slots[i] = Instantiate(slotPrefab, uiRoot);
-            slots[i].Init(inventory, i);
+            slots[i].Init(inventory, infoPanel, i);
         }
 
         inventory.OnChanged += Refresh;
@@ -50,9 +51,15 @@ public class LootInventoryUI : MonoBehaviour
         player.SensitivityLocked = open;
 
         if (open)
+        {
             CursorManager.UnlockCursor();
+        }
+
         else
+        {
+            infoPanel.Hide();
             CursorManager.LockCursor();
+        }
     }
 
     void Refresh()

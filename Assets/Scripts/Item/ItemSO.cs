@@ -7,4 +7,9 @@ public class ItemSO : ScriptableObject
     [TextArea] public string description;
     public Sprite icon;
     public int maxStack = 1;
+
+    public virtual string GetStats()
+    {
+        return maxStack > 1 ? $"Max Stack: {maxStack}" : "";
+    }
 }

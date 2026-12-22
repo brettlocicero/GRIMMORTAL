@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Longsword
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSO
   itemName: Longsword
-  description: 
-  icon: {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
+  description: Forged for a knight who swore he would never fall.
+  icon: {fileID: 21300000, guid: 83ec6603a4bb14e439a2d8805d27bba6, type: 3}
+  maxStack: 1
   attacks:
   - attackName: Left Swing
     animationClip: {fileID: 7400000, guid: 30a02ab8a68cd294695e64059bfde137, type: 2}

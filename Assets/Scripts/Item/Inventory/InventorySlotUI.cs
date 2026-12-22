@@ -3,18 +3,20 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class InventorySlotUI : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler
+public class InventorySlotUI : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler, IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField] Image icon;
     [SerializeField] TMP_Text countText;
 
     LootInventory inventory;
+    InfoPanelUI infoPanel;
     Canvas canvas;
     int index;
 
-    public void Init(LootInventory inventory, int index)
+    public void Init(LootInventory inventory, InfoPanelUI infoPanel, int index)
     {
         this.inventory = inventory;
+        this.infoPanel = infoPanel;
         this.index = index;
         canvas = GetComponentInParent<Canvas>();
     }
@@ -28,8 +30,20 @@ public class InventorySlotUI : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         countText.text = stack.Count > 1 ? stack.Count.ToString() : "";
     }
 
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        if (!eventData.dragging)
+            ShowInfo();
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        infoPanel.Hide();
+    }
+
     public void OnBeginDrag(PointerEventData eventData)
     {
+        infoPanel.Hide();
         icon.raycastTarget = false;
         icon.transform.SetParent(canvas.transform);
     }
@@ -49,6 +63,17 @@ public class InventorySlotUI : MonoBehaviour, IBeginDragHandler, IDragHandler, I
     public void OnDrop(PointerEventData eventData)
     {
         if (eventData.pointerDrag.TryGetComponent(out InventorySlotUI source))
+        {
             inventory.Move(source.index, index);
+            ShowInfo();
+        }
+    }
+
+    void ShowInfo()
+    {
+        ItemSO item = inventory.Get(index).Item;
+
+        if (item)
+            infoPanel.Show(item);
     }
 }
