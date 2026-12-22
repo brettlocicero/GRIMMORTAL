@@ -10318,10 +10318,71 @@ PrefabInstance:
     - target: {fileID: 3653611194790345650, guid: 2f147824dadb96d43a659e945b4f2ba8, type: 3}
       propertyPath: item
       value: 
-      objectReference: {fileID: 11400000, guid: e8ca7bb2882f5b744b5558ab9dda2619, type: 2}
+      objectReference: {fileID: 11400000, guid: b18f0004b7abd9646848198229aca85d, type: 2}
     - target: {fileID: 4496441737786162500, guid: 2f147824dadb96d43a659e945b4f2ba8, type: 3}
       propertyPath: m_Name
       value: Loot Drop Item (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4894867488117939600, guid: 2f147824dadb96d43a659e945b4f2ba8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 19.82108
+      objectReference: {fileID: 0}
+    - target: {fileID: 4894867488117939600, guid: 2f147824dadb96d43a659e945b4f2ba8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4.38349
+      objectReference: {fileID: 0}
+    - target: {fileID: 4894867488117939600, guid: 2f147824dadb96d43a659e945b4f2ba8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -31.58548
+      objectReference: {fileID: 0}
+    - target: {fileID: 4894867488117939600, guid: 2f147824dadb96d43a659e945b4f2ba8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4894867488117939600, guid: 2f147824dadb96d43a659e945b4f2ba8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4894867488117939600, guid: 2f147824dadb96d43a659e945b4f2ba8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4894867488117939600, guid: 2f147824dadb96d43a659e945b4f2ba8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4894867488117939600, guid: 2f147824dadb96d43a659e945b4f2ba8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4894867488117939600, guid: 2f147824dadb96d43a659e945b4f2ba8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4894867488117939600, guid: 2f147824dadb96d43a659e945b4f2ba8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2f147824dadb96d43a659e945b4f2ba8, type: 3}
+--- !u!1001 &1271987557
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3653611194790345650, guid: 2f147824dadb96d43a659e945b4f2ba8, type: 3}
+      propertyPath: item
+      value: 
+      objectReference: {fileID: 11400000, guid: 9dd360f5accbb744784fb563b1a73c0f, type: 2}
+    - target: {fileID: 4496441737786162500, guid: 2f147824dadb96d43a659e945b4f2ba8, type: 3}
+      propertyPath: m_Name
+      value: Loot Drop Item (2)
       objectReference: {fileID: 0}
     - target: {fileID: 4894867488117939600, guid: 2f147824dadb96d43a659e945b4f2ba8, type: 3}
       propertyPath: m_LocalPosition.x
@@ -31918,3 +31979,4 @@ SceneRoots:
   - {fileID: 598413517}
   - {fileID: 1989782004}
   - {fileID: 1269108715}
+  - {fileID: 1271987557}
