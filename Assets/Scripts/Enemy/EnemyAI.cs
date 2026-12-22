@@ -38,6 +38,10 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] Material flashMaterial;
     [SerializeField] float flashDuration = 0.08f;
 
+    [Header("Drops")]
+    [SerializeField] LootDropItem dropPrefab;
+    [SerializeField] ItemDrop[] itemDrops;
+
     MeshRenderer[] renderers;
     Material[][] originalMaterials;
     Material[][] flashMaterials;
@@ -190,6 +194,7 @@ public class EnemyAI : MonoBehaviour
         attack.Cancel();
         movement.Stop();
 
+        TriggerItemDrops();
         PlayDeathFX();
 
         OnEnemyKilled?.Invoke(this);
@@ -210,6 +215,18 @@ public class EnemyAI : MonoBehaviour
                 deathRb.AddForce(-transform.forward * 10f, ForceMode.Impulse);
 
             Destroy(deathFX, 10f);
+        }
+    }
+
+    void TriggerItemDrops()
+    {
+        foreach (ItemDrop itemDrop in itemDrops)
+        {
+            if (itemDrop.RollDrop())
+            {
+                LootDropItem dropItemObj = Instantiate(dropPrefab, transform.position, transform.rotation);
+                dropItemObj.Init(itemDrop.item);
+            }
         }
     }
 

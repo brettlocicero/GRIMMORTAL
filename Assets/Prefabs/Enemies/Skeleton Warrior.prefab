@@ -2967,6 +2967,10 @@ MonoBehaviour:
   possibleRandomParts: []
   flashMaterial: {fileID: 2100000, guid: 45e9341dc2525cb4bacda1aadfb7090c, type: 2}
   flashDuration: 0.15
+  dropPrefab: {fileID: 3653611194790345650, guid: 2f147824dadb96d43a659e945b4f2ba8, type: 3}
+  itemDrops:
+  - item: {fileID: 11400000, guid: e8ca7bb2882f5b744b5558ab9dda2619, type: 2}
+    chance: 0.5
 --- !u!114 &4943892545165527718
 MonoBehaviour:
   m_ObjectHideFlags: 0

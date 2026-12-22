@@ -14,6 +14,11 @@ public class LootDropItem : MonoBehaviour, IInteractable
         inventory = FindAnyObjectByType<LootInventory>();
     }
 
+    public void Init(ItemSO item)
+    {
+        this.item = item;
+    }
+
     public void Interact()
     {
         amount = inventory.Add(item, amount);
