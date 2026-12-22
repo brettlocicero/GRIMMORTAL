@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db9abdc6dd75dde49b1c2ec7b739bcdb, type: 3}
   m_Name: Scythe
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSO
-  itemName: Longsword
-  description: Forged for a knight who swore he would never fall.
-  icon: {fileID: 21300000, guid: 83ec6603a4bb14e439a2d8805d27bba6, type: 3}
+  itemName: Scythe
+  description: Carried by a reaper who never asked if they were ready.
+  icon: {fileID: 21300000, guid: 5c9e77da8d6bc08449896e630144027e, type: 3}
   maxStack: 1
   attacks:
   - attackName: Left Swing
@@ -24,7 +24,7 @@ MonoBehaviour:
     projectileForce: 200
     useHitbox: 1
     attackDelay: 0.4
-    damage: 10
+    damage: 14
     stunTime: 0.5
     camShakeIntensity: 3
     camShakeDuration: 0.5
@@ -39,7 +39,7 @@ MonoBehaviour:
     projectileForce: 200
     useHitbox: 1
     attackDelay: 0.4
-    damage: 10
+    damage: 14
     stunTime: 0.5
     camShakeIntensity: 3
     camShakeDuration: 0.5
@@ -47,8 +47,8 @@ MonoBehaviour:
     chargeSpeed: 0.3
     chargeDamageMultiplier: 2
     projectileChargeThreshold: 0.7
-  range: 2
-  attackRate: 1
+  range: 2.5
+  attackRate: 1.2
   attackSound: {fileID: 8300000, guid: 4dc4d35a236051d4aa1c7d237c725994, type: 3}
   contactSound: {fileID: 8300000, guid: c1109c8783b145544a54e6168f3bbd26, type: 3}
   attackSoundPitchRange: {x: 0.7, y: 0.9}
