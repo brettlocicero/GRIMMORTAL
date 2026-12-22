@@ -15,7 +15,7 @@ public class InfoPanelUI : MonoBehaviour
         Hide();
     }
 
-    void Update()
+    void LateUpdate()
     {
         FollowCursor();
     }
