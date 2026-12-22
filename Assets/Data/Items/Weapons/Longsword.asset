@@ -47,8 +47,24 @@ MonoBehaviour:
     chargeSpeed: 0.3
     chargeDamageMultiplier: 2
     projectileChargeThreshold: 0.7
+  - attackName: Top Swing
+    animationClip: {fileID: 7400000, guid: 312e608c9b80bd241800087cc4ddc6a1, type: 2}
+    direction: 3
+    projectile: {fileID: 0}
+    projectileForce: 200
+    useHitbox: 1
+    attackDelay: 0.4
+    damage: 20
+    stunTime: 0.5
+    camShakeIntensity: 5
+    camShakeDuration: 0.5
+    maxChargeTime: 0.5
+    chargeSpeed: 0.3
+    chargeDamageMultiplier: 2
+    projectileChargeThreshold: 0.7
   range: 2
-  attackRate: 1
+  attackRate: 0.8
   attackSound: {fileID: 8300000, guid: 4dc4d35a236051d4aa1c7d237c725994, type: 3}
+  heavyAttackSound: {fileID: 8300000, guid: 9694a0aba16f7064998649b4a4709294, type: 3}
   contactSound: {fileID: 8300000, guid: c1109c8783b145544a54e6168f3bbd26, type: 3}
   attackSoundPitchRange: {x: 0.7, y: 0.9}

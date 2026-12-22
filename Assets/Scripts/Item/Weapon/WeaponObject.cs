@@ -108,16 +108,17 @@ public class WeaponObject : ItemObject
         yield return WindupWorker(attack);
 
         float chargePercent = attack.maxChargeTime > 0f ? chargeTime / attack.maxChargeTime : 0f;
+        bool isHeavyAttack = chargePercent >= attack.projectileChargeThreshold;
         weaponContext.Damage = attack.damage * Mathf.Lerp(1f, attack.chargeDamageMultiplier, chargePercent) * stats.DamageMultiplier;
 
         ringInventory.Trigger(AttackEvent.OnAttack, weaponContext);
 
         cinemachineShake.ShakeCamera(attack.camShakeIntensity, attack.camShakeDuration, 0.5f, 80f);
-        PlayAttackAudio();
+        PlayAttackAudio(isHeavyAttack);
 
         if (attackParticles) attackParticles.Play();
 
-        if (attack.projectile && chargePercent >= attack.projectileChargeThreshold) LaunchProjectile(attack, weaponContext);
+        if (attack.projectile && isHeavyAttack) LaunchProjectile(attack, weaponContext);
         if (attack.useHitbox) TriggerAttackHitbox(attack, weaponContext);
 
         inAttack = false;
@@ -208,9 +209,9 @@ public class WeaponObject : ItemObject
         state.speed = 1f;
     }
 
-    void PlayAttackAudio()
+    void PlayAttackAudio(bool isHeavyAttack)
     {
         audioSource.pitch = Random.Range(weapon.attackSoundPitchRange.x, weapon.attackSoundPitchRange.y);
-        audioSource.PlayOneShot(weapon.attackSound);
+        audioSource.PlayOneShot(isHeavyAttack ? weapon.heavyAttackSound : weapon.attackSound);
     }
 }

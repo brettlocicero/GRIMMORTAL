@@ -12326,6 +12326,7 @@ Animation:
   m_Animations:
   - {fileID: 7400000, guid: 30a02ab8a68cd294695e64059bfde137, type: 2}
   - {fileID: 7400000, guid: 7cf44fb0814eb09419a70557fa07f9fc, type: 2}
+  - {fileID: 7400000, guid: 312e608c9b80bd241800087cc4ddc6a1, type: 2}
   - {fileID: 7400000, guid: 2fdfde1d4d3325e47a1300851db498cb, type: 2}
   m_WrapMode: 0
   m_PlayAutomatically: 0
@@ -21104,6 +21105,7 @@ Animation:
   m_Animations:
   - {fileID: 7400000, guid: 30a02ab8a68cd294695e64059bfde137, type: 2}
   - {fileID: 7400000, guid: 7cf44fb0814eb09419a70557fa07f9fc, type: 2}
+  - {fileID: 7400000, guid: 312e608c9b80bd241800087cc4ddc6a1, type: 2}
   - {fileID: 7400000, guid: 2fdfde1d4d3325e47a1300851db498cb, type: 2}
   m_WrapMode: 0
   m_PlayAutomatically: 0
@@ -30786,7 +30788,7 @@ Transform:
   - {fileID: 167976625591229589}
   - {fileID: 7161321394786508209}
   m_Father: {fileID: 6223605328624755802}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 73.882, y: -28.129, z: -26.795}
 --- !u!33 &8197901930351565538
 MeshFilter:
   m_ObjectHideFlags: 0
