@@ -1,6 +1,5 @@
 using System.Collections;
 using TMPro;
-using Unity.Burst.Intrinsics;
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
@@ -44,6 +43,7 @@ public class RegionGenerator : MonoBehaviour
     {
         seed = regionSeed;
         rng = new System.Random(seed);
+        Random.InitState(seed);
 
         Debug.Log($"Generating {region.RegionName} with seed {seed}");
 
