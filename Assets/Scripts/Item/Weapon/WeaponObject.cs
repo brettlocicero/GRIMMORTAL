@@ -165,7 +165,7 @@ public class WeaponObject : ItemObject
         if (hits.Length > 0)
         {
             audioSource.PlayOneShot(weapon.contactSound);
-            StartCoroutine(HitstopWorker(attack.animationClip.name, 0.1f));
+            StartCoroutine(HitstopWorker(attack.animationClip.name, 0.15f));
         }
 
         weaponContext.HitEnemies = hits

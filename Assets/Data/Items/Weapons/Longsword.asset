@@ -53,7 +53,7 @@ MonoBehaviour:
     projectile: {fileID: 0}
     projectileForce: 200
     useHitbox: 1
-    attackDelay: 0.4
+    attackDelay: 0.36
     damage: 20
     stunTime: 0.5
     camShakeIntensity: 5
@@ -62,7 +62,7 @@ MonoBehaviour:
     chargeSpeed: 0.3
     chargeDamageMultiplier: 2
     projectileChargeThreshold: 0.7
-  range: 2
+  range: 3
   attackRate: 0.8
   attackSound: {fileID: 8300000, guid: 4dc4d35a236051d4aa1c7d237c725994, type: 3}
   heavyAttackSound: {fileID: 8300000, guid: 9694a0aba16f7064998649b4a4709294, type: 3}
