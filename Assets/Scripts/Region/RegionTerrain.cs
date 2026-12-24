@@ -4,7 +4,7 @@ using UnityEngine;
 [RequireComponent(typeof(Terrain), typeof(TerrainCollider))]
 public class RegionTerrain : MonoBehaviour
 {
-    // Normalized height that sits at world Y = 0
+    // Normalized hill height that sits at world Y = 0
     const float GroundLevel = 0.5f;
 
     [Header("Hills")]
@@ -15,9 +15,16 @@ public class RegionTerrain : MonoBehaviour
     [SerializeField] float spawnFlatRadius = 30f;
     [SerializeField] float blendDistance = 30f;
 
+    [Header("Void Edge")]
+    [SerializeField] float falloffDistance = 60f;
+    [SerializeField] float edgeNoise = 40f;
+    [SerializeField] float voidDepth = 5f;
+
     Terrain terrain;
     TerrainData data;
     Vector2 noiseOffset;
+
+    public float EdgeWidth => falloffDistance + edgeNoise;
 
     public void Generate(float regionRadius, List<(LandmarkSO landmark, Vector3 position)> placed)
     {
@@ -27,6 +34,7 @@ public class RegionTerrain : MonoBehaviour
         data = Instantiate(terrain.terrainData);
 
         float size = regionRadius * 2f;
+        float totalHeight = hillHeight + voidDepth;
         int resolution = data.heightmapResolution;
         float[,] heights = new float[resolution, resolution];
 
@@ -37,17 +45,19 @@ public class RegionTerrain : MonoBehaviour
             for (int x = 0; x < resolution; x++)
             {
                 Vector2 point = new Vector2(x, z) / (resolution - 1) * size - Vector2.one * regionRadius;
-                heights[z, x] = HeightAt(point, placed);
+                float landHeight = voidDepth + HeightAt(point, placed) * hillHeight;
+
+                heights[z, x] = landHeight * LandAt(point, regionRadius) / totalHeight;
             }
         }
 
-        data.size = new Vector3(size, hillHeight, size);
+        data.size = new Vector3(size, totalHeight, size);
         data.SetHeights(0, 0, heights);
 
         terrain.terrainData = data;
         GetComponent<TerrainCollider>().terrainData = data;
 
-        transform.position = new Vector3(-regionRadius, -hillHeight * GroundLevel, -regionRadius);
+        transform.position = new Vector3(-regionRadius, -voidDepth - hillHeight * GroundLevel, -regionRadius);
     }
 
     public float GetHeight(Vector3 position)
@@ -66,6 +76,15 @@ public class RegionTerrain : MonoBehaviour
         }
 
         return height;
+    }
+
+    // 1 on the island, easing down to 0 at the noisy edge
+    float LandAt(Vector2 point, float regionRadius)
+    {
+        float edge = regionRadius - Noise(point * 3f) * edgeNoise;
+        float land = Mathf.InverseLerp(edge, edge - falloffDistance, point.magnitude);
+
+        return Mathf.SmoothStep(0f, 1f, land);
     }
 
     // Fully flat inside the radius, then eases back into the hills

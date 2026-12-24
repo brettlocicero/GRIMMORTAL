@@ -6978,7 +6978,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &5240045101371249074
 Transform:
   m_ObjectHideFlags: 0
@@ -6988,8 +6988,8 @@ Transform:
   m_GameObject: {fileID: 7096985545323414627}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -10, z: 0}
-  m_LocalScale: {x: 1500, y: 10, z: 1500}
+  m_LocalPosition: {x: 0, y: -16, z: 0}
+  m_LocalScale: {x: 15000, y: 1, z: 15000}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7968705962751498774}
@@ -7027,7 +7027,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c398033f072349941a332775267749bb, type: 2}
+  - {fileID: 2100000, guid: 8c5032dca754c4448bb7741d21ea8c19, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -7326,7 +7326,7 @@ Transform:
   m_GameObject: {fileID: 7232596926924427843}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1000, y: 0, z: -1000}
+  m_LocalPosition: {x: -500, y: 0, z: -500}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7348,6 +7348,9 @@ MonoBehaviour:
   hillSize: 120
   spawnFlatRadius: 30
   blendDistance: 30
+  falloffDistance: 60
+  edgeNoise: 40
+  voidDepth: 5
 --- !u!218 &6180393039055995336
 Terrain:
   m_ObjectHideFlags: 0
