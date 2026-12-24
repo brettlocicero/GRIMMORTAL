@@ -7,13 +7,11 @@ public class RegionSO : ScriptableObject
     [SerializeField] string regionName;
     [SerializeField] GameObject regionBase;
     [SerializeField] float radius = 500f;
-    [SerializeField] LayerMask groundMask;
 
     [Header("")]
     [SerializeField] LandmarkSO[] landmarks;
     [SerializeField] float minDistanceFromOrigin = 60f;
     [SerializeField] float landmarkSpacing = 40f;
-    [SerializeField] float rayHeight = 500f;
     [SerializeField] int maxAttempts = 30;
 
     [Header("Ambience")]
@@ -29,29 +27,33 @@ public class RegionSO : ScriptableObject
     public GameObject SpawnRegion()
     {
         GameObject regionBaseObj = Instantiate(regionBase, Vector3.zero, Quaternion.identity);
+        RegionTerrain terrain = regionBaseObj.GetComponentInChildren<RegionTerrain>();
+        List<(LandmarkSO landmark, Vector3 position)> placed = PlaceLandmarks();
 
-        SpawnLandmarks(regionBaseObj.transform);
+        terrain.Generate(radius, placed);
+        SpawnLandmarks(regionBaseObj.transform, terrain, placed);
 
         return regionBaseObj;
     }
 
-    void SpawnLandmarks(Transform parent)
+    List<(LandmarkSO landmark, Vector3 position)> PlaceLandmarks()
     {
-        List<(Vector3 position, float radius)> placed = new();
+        List<(LandmarkSO landmark, Vector3 position)> placed = new();
 
         foreach (LandmarkSO landmark in landmarks)
         {
             int count = Random.Range(landmark.Count.x, landmark.Count.y + 1);
 
             for (int i = 0; i < count; i++)
-                TrySpawnLandmark(landmark, parent, placed);
+                TryPlaceLandmark(landmark, placed);
         }
+
+        return placed;
     }
 
-    void TrySpawnLandmark(LandmarkSO landmark, Transform parent, List<(Vector3 position, float radius)> placed)
+    void TryPlaceLandmark(LandmarkSO landmark, List<(LandmarkSO landmark, Vector3 position)> placed)
     {
         Vector3 bestPoint = Vector3.zero;
-        Vector3 bestGround = Vector3.zero;
         float bestGap = landmarkSpacing;
         bool found = false;
 
@@ -60,31 +62,36 @@ public class RegionSO : ScriptableObject
             Vector3 point = RandomPointInRing(landmark.Radius);
             float gap = GetGap(point, landmark.Radius, placed);
 
-            if (gap >= bestGap && Physics.Raycast(point + Vector3.up * rayHeight, Vector3.down, out RaycastHit hit, rayHeight * 2f, groundMask))
+            if (gap >= bestGap)
             {
                 bestPoint = point;
-                bestGround = hit.point;
                 bestGap = gap;
                 found = true;
             }
         }
 
         if (found)
-        {
-            Quaternion rotation = Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
-            Instantiate(landmark.LandmarkObject, bestGround, rotation, parent);
+            placed.Add((landmark, bestPoint));
+    }
 
-            placed.Add((bestPoint, landmark.Radius));
+    void SpawnLandmarks(Transform parent, RegionTerrain terrain, List<(LandmarkSO landmark, Vector3 position)> placed)
+    {
+        foreach ((LandmarkSO landmark, Vector3 position) in placed)
+        {
+            Vector3 ground = position + Vector3.up * terrain.GetHeight(position);
+            Quaternion rotation = Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
+
+            Instantiate(landmark.LandmarkObject, ground, rotation, parent);
         }
     }
 
     // Empty space between this landmark's edge and the nearest placed landmark's edge
-    float GetGap(Vector3 point, float landmarkRadius, List<(Vector3 position, float radius)> placed)
+    float GetGap(Vector3 point, float landmarkRadius, List<(LandmarkSO landmark, Vector3 position)> placed)
     {
         float gap = float.MaxValue;
 
-        foreach ((Vector3 position, float radius) other in placed)
-            gap = Mathf.Min(gap, Vector3.Distance(point, other.position) - landmarkRadius - other.radius);
+        foreach ((LandmarkSO landmark, Vector3 position) in placed)
+            gap = Mathf.Min(gap, Vector3.Distance(point, position) - landmarkRadius - landmark.Radius);
 
         return gap;
     }
