@@ -21,8 +21,8 @@ MonoBehaviour:
   landmarkSpacing: 80
   maxAttempts: 20
   skybox: {fileID: 2100000, guid: b83849c4866e093419a13d4e9a89c1c7, type: 2}
-  ambientSkyColor: {r: 0.412, g: 0.412, b: 0.412, a: 1}
-  fogColor: {r: 0, g: 0, b: 0, a: 1}
+  ambientSkyColor: {r: 0.6117647, g: 0.38039216, b: 0.38039216, a: 1}
+  fogColor: {r: 0.36862746, g: 0.1764706, b: 0.18431373, a: 1}
   sunColor: {r: 0.624, g: 0.624, b: 0.624, a: 1}
   regionAmbience: {fileID: 8300000, guid: e823b14a8f088ad4eae99b27b09a70f9, type: 3}
   regionAmbienceVolume: 0.05

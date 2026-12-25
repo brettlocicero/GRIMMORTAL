@@ -20,6 +20,10 @@ public class RegionTerrain : MonoBehaviour
     [SerializeField] float edgeNoise = 40f;
     [SerializeField] float voidDepth = 5f;
 
+    [Header("Grass")]
+    [SerializeField] int detailResolution = 1024;
+    [SerializeField] int grassPerCell = 1;
+
     Terrain terrain;
     TerrainData data;
     Vector2 noiseOffset;
@@ -53,11 +57,46 @@ public class RegionTerrain : MonoBehaviour
 
         data.size = new Vector3(size, totalHeight, size);
         data.SetHeights(0, 0, heights);
+        PaintGrass(regionRadius, placed);
 
         terrain.terrainData = data;
         GetComponent<TerrainCollider>().terrainData = data;
 
         transform.position = new Vector3(-regionRadius, -voidDepth - hillHeight * GroundLevel, -regionRadius);
+    }
+
+    void PaintGrass(float regionRadius, List<(LandmarkSO landmark, Vector3 position)> placed)
+    {
+        data.SetDetailResolution(detailResolution, 32);
+        data.SetDetailScatterMode(DetailScatterMode.InstanceCountMode);
+
+        int resolution = data.detailResolution;
+        float cellSize = regionRadius * 2f / resolution;
+        int[,] grass = new int[resolution, resolution];
+
+        for (int z = 0; z < resolution; z++)
+        {
+            for (int x = 0; x < resolution; x++)
+            {
+                Vector2 point = new Vector2(x + 0.5f, z + 0.5f) * cellSize - Vector2.one * regionRadius;
+
+                if (CanGrow(point, regionRadius, placed))
+                    grass[z, x] = grassPerCell;
+            }
+        }
+
+        data.SetDetailLayer(0, 0, 0, grass);
+    }
+
+    bool CanGrow(Vector2 point, float regionRadius, List<(LandmarkSO landmark, Vector3 position)> placed)
+    {
+        // Anything below 1 is on the falloff slope or in the void
+        bool canGrow = LandAt(point, regionRadius) >= 1f;
+
+        foreach ((LandmarkSO landmark, Vector3 position) in placed)
+            canGrow &= Vector2.Distance(point, new Vector2(position.x, position.z)) > landmark.Radius;
+
+        return canGrow;
     }
 
     public float GetHeight(Vector3 position)
