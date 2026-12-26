@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61a7abf5cf4bb0c478fc9e6741d77737, type: 3}
+  m_Name: Obelisk Shrine
+  m_EditorClassIdentifier: Assembly-CSharp::LandmarkSO
+  landmarkObject: {fileID: 2497876654522666361, guid: cc95c8b07fcc4ff4cb7c2e89c3f7c0be, type: 3}
+  count: {x: 5, y: 7}
+  radius: 100

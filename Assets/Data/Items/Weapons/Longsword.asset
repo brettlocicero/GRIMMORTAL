@@ -20,7 +20,7 @@ MonoBehaviour:
   - attackName: Left Swing
     animationClip: {fileID: 7400000, guid: 30a02ab8a68cd294695e64059bfde137, type: 2}
     direction: 1
-    projectile: {fileID: 6597553084226165335, guid: b695a6940e990dc4c8dddb28fbe75a38, type: 3}
+    projectile: {fileID: 0}
     projectileForce: 200
     useHitbox: 1
     attackDelay: 0.4
@@ -35,7 +35,7 @@ MonoBehaviour:
   - attackName: Right Swing
     animationClip: {fileID: 7400000, guid: 7cf44fb0814eb09419a70557fa07f9fc, type: 2}
     direction: 2
-    projectile: {fileID: 6597553084226165335, guid: b695a6940e990dc4c8dddb28fbe75a38, type: 3}
+    projectile: {fileID: 0}
     projectileForce: 200
     useHitbox: 1
     attackDelay: 0.4

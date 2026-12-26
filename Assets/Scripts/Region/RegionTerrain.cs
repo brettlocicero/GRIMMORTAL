@@ -57,7 +57,7 @@ public class RegionTerrain : MonoBehaviour
 
         data.size = new Vector3(size, totalHeight, size);
         data.SetHeights(0, 0, heights);
-        PaintGrass(regionRadius, placed);
+        // PaintGrass(regionRadius, placed);
 
         terrain.terrainData = data;
         GetComponent<TerrainCollider>().terrainData = data;
