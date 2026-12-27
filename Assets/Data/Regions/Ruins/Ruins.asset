@@ -18,6 +18,7 @@ MonoBehaviour:
   landmarks:
   - {fileID: 11400000, guid: 14281148b68b1244c8c47402263b74a7, type: 2}
   - {fileID: 11400000, guid: b12ae46b826333443b57490e9cca6f2a, type: 2}
+  - {fileID: 11400000, guid: b25b6f8a245e34f46ba71015a923478b, type: 2}
   minDistanceFromOrigin: 60
   landmarkSpacing: 80
   maxAttempts: 20
