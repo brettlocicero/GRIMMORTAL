@@ -1,5 +1,4 @@
 using System.Collections;
-using TMPro;
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
@@ -7,30 +6,17 @@ using UnityEngine;
 public class RegionGenerator : MonoBehaviour
 {
     public static RegionGenerator Instance;
-    void Awake()
-    {
-        Instance = this;
-    }
 
     [SerializeField] Animator playerTransitionAnimator;
     [SerializeField] GameObject hubObjects;
-    [SerializeField] PlayerController player;
     [SerializeField] RegionSO hubRegion;
 
-    [Header("UI")]
-    [SerializeField] TextMeshProUGUI regionInfoText;
-
-    RegionSO currentRegion;
     GameObject regionObject;
-    System.Random rng;
-    int seed;
-
     AudioSource audioSource;
 
-    public int Seed => seed;
-
-    void Start()
+    void Awake()
     {
+        Instance = this;
         audioSource = GetComponent<AudioSource>();
     }
 
@@ -39,45 +25,31 @@ public class RegionGenerator : MonoBehaviour
         GenerateRegion(region, System.Guid.NewGuid().GetHashCode());
     }
 
-    public void GenerateRegion(RegionSO region, int regionSeed)
+    public void GenerateRegion(RegionSO region, int seed)
     {
-        seed = regionSeed;
-        rng = new System.Random(seed);
-        Random.InitState(seed);
-
         Debug.Log($"Generating {region.RegionName} with seed {seed}");
 
-        StartCoroutine(GenerateRegionWorker(region));
+        StartCoroutine(GenerateRegionWorker(region, seed));
     }
 
-    IEnumerator GenerateRegionWorker(RegionSO region)
+    IEnumerator GenerateRegionWorker(RegionSO region, int seed)
     {
-        PlayTransitionFX();
+        playerTransitionAnimator.SetTrigger("RegionEnter");
+        audioSource.Play();
         RunStats.Instance.Reset();
 
         yield return new WaitForSeconds(1f);
 
         hubObjects.SetActive(false);
 
-        currentRegion = region;
-        regionObject = currentRegion.SpawnRegion();
-        currentRegion.SetRegionAmbience();
-    }
-
-    void PlayTransitionFX()
-    {
-        playerTransitionAnimator.SetTrigger("RegionEnter");
-        audioSource.Play();
-    }
-
-    public void UpdateRegionInfoText(string text)
-    {
-        regionInfoText.text = text;
+        Random.InitState(seed);
+        regionObject = region.SpawnRegion();
+        region.SetRegionAmbience();
     }
 
     public void ReturnToHub()
     {
-        if (regionObject) 
+        if (regionObject)
             Destroy(regionObject);
 
         hubObjects.SetActive(true);

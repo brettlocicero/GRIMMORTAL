@@ -13,17 +13,13 @@ MonoBehaviour:
   m_Name: Ruins
   m_EditorClassIdentifier: Assembly-CSharp::RegionSO
   regionName: Ruins
-  regionBase: {fileID: 7851273322511905706, guid: f9f96f9afaa6b5b40938191e090f316b, type: 3}
-  radius: 1000
-  landmarks:
-  - {fileID: 11400000, guid: 14281148b68b1244c8c47402263b74a7, type: 2}
-  - {fileID: 11400000, guid: b12ae46b826333443b57490e9cca6f2a, type: 2}
-  minDistanceFromOrigin: 60
-  landmarkSpacing: 80
-  maxAttempts: 100
+  rooms:
+  - {fileID: 8377409092705893312, guid: 1ea9099d691fd4f41b4d51f882e5b36e, type: 3}
+  - {fileID: 6406660632918336770, guid: 1391f759a93cc3b4290ccad805d9cdce, type: 3}
+  roomCount: 5
   skybox: {fileID: 2100000, guid: b83849c4866e093419a13d4e9a89c1c7, type: 2}
-  ambientSkyColor: {r: 0.6117647, g: 0.38039216, b: 0.38039216, a: 1}
-  fogColor: {r: 0.36862746, g: 0.1764706, b: 0.18431373, a: 1}
+  ambientSkyColor: {r: 0.58431375, g: 0.58431375, b: 0.58431375, a: 1}
+  fogColor: {r: 0.6431373, g: 0.6431373, b: 0.6431373, a: 1}
   sunColor: {r: 0.624, g: 0.624, b: 0.624, a: 1}
   regionAmbience: {fileID: 8300000, guid: e823b14a8f088ad4eae99b27b09a70f9, type: 3}
   regionAmbienceVolume: 0.05

@@ -14,10 +14,10 @@ OcclusionCullingSettings:
 RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
-  m_Fog: 0
+  m_Fog: 1
   m_FogColor: {r: 0.85, g: 0.6494872, b: 0.53615385, a: 1}
   m_FogMode: 3
-  m_FogDensity: 0.01
+  m_FogDensity: 0.0025
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
   m_AmbientSkyColor: {r: 0.6698113, g: 0.6004255, b: 0.5971431, a: 1}
@@ -1966,7 +1966,7 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 10, y: 10}
   m_Shadows:
-    m_Type: 2
+    m_Type: 0
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -7879,9 +7879,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RegionGenerator
   playerTransitionAnimator: {fileID: 2265449290646916190}
   hubObjects: {fileID: 238544259}
-  player: {fileID: 4180316113526388819}
   hubRegion: {fileID: 11400000, guid: 1000697888661ed4aab3203d5c2a0ba5, type: 2}
-  regionInfoText: {fileID: 2105353052}
 --- !u!82 &911830138
 AudioSource:
   m_ObjectHideFlags: 0

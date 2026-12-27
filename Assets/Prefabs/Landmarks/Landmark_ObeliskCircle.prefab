@@ -123,7 +123,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 505707269523910258}
-  - component: {fileID: 2497876654522666361}
   m_Layer: 8
   m_Name: Landmark_ObeliskCircle
   m_TagString: Untagged
@@ -147,22 +146,3 @@ Transform:
   - {fileID: 995234167070226358}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2497876654522666361
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5669907864180543784}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cb44cc2e0be3f0647a45c3e66b0f3d45, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LandmarkObject
-  enemyPrefabs: []
-  enemyCount: 0
-  spawnRadius: 103.9
-  spawnDelay: 0.5
-  groundMask:
-    serializedVersion: 2
-    m_Bits: 256
