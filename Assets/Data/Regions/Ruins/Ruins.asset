@@ -14,14 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RegionSO
   regionName: Ruins
   regionBase: {fileID: 7851273322511905706, guid: f9f96f9afaa6b5b40938191e090f316b, type: 3}
-  radius: 1250
-  landmarks:
-  - {fileID: 11400000, guid: 14281148b68b1244c8c47402263b74a7, type: 2}
-  - {fileID: 11400000, guid: b12ae46b826333443b57490e9cca6f2a, type: 2}
-  - {fileID: 11400000, guid: b25b6f8a245e34f46ba71015a923478b, type: 2}
+  radius: 1000
+  landmarks: []
   minDistanceFromOrigin: 60
   landmarkSpacing: 80
-  maxAttempts: 20
+  maxAttempts: 100
   skybox: {fileID: 2100000, guid: b83849c4866e093419a13d4e9a89c1c7, type: 2}
   ambientSkyColor: {r: 0.6117647, g: 0.38039216, b: 0.38039216, a: 1}
   fogColor: {r: 0.36862746, g: 0.1764706, b: 0.18431373, a: 1}

@@ -27,11 +27,9 @@ public class RegionSO : ScriptableObject
     public GameObject SpawnRegion()
     {
         GameObject regionBaseObj = Instantiate(regionBase, Vector3.zero, Quaternion.identity);
-        RegionTerrain terrain = regionBaseObj.GetComponentInChildren<RegionTerrain>();
         List<(LandmarkSO landmark, Vector3 position)> placed = PlaceLandmarks();
 
-        terrain.Generate(radius, placed);
-        SpawnLandmarks(regionBaseObj.transform, terrain, placed);
+        SpawnLandmarks(regionBaseObj.transform, placed);
 
         return regionBaseObj;
     }
@@ -74,11 +72,11 @@ public class RegionSO : ScriptableObject
             placed.Add((landmark, bestPoint));
     }
 
-    void SpawnLandmarks(Transform parent, RegionTerrain terrain, List<(LandmarkSO landmark, Vector3 position)> placed)
+    void SpawnLandmarks(Transform parent, List<(LandmarkSO landmark, Vector3 position)> placed)
     {
         foreach ((LandmarkSO landmark, Vector3 position) in placed)
         {
-            Vector3 ground = position + Vector3.up * terrain.GetHeight(position);
+            Vector3 ground = position + Vector3.up;
             Quaternion rotation = Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
 
             Instantiate(landmark.LandmarkObject, ground, rotation, parent);
