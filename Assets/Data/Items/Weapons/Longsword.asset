@@ -25,7 +25,7 @@ MonoBehaviour:
     useHitbox: 1
     attackDelay: 0.4
     damage: 10
-    stunTime: 0.5
+    stunTime: 0.1
     camShakeIntensity: 3
     camShakeDuration: 0.5
     maxChargeTime: 0.5
@@ -40,7 +40,7 @@ MonoBehaviour:
     useHitbox: 1
     attackDelay: 0.4
     damage: 10
-    stunTime: 0.5
+    stunTime: 0.1
     camShakeIntensity: 3
     camShakeDuration: 0.5
     maxChargeTime: 0.5
@@ -63,7 +63,7 @@ MonoBehaviour:
     chargeDamageMultiplier: 2
     projectileChargeThreshold: 0.7
   range: 3
-  attackRate: 0.8
+  attackRate: 1
   attackSound: {fileID: 8300000, guid: 4dc4d35a236051d4aa1c7d237c725994, type: 3}
   heavyAttackSound: {fileID: 8300000, guid: 9694a0aba16f7064998649b4a4709294, type: 3}
   contactSound: {fileID: 8300000, guid: c1109c8783b145544a54e6168f3bbd26, type: 3}
