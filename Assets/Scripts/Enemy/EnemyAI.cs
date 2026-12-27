@@ -18,6 +18,7 @@ public class EnemyAI : MonoBehaviour
 
     [Header("AI Settings")]
     [SerializeField] float thinkInterval = 0.5f;
+    [SerializeField] float aggroRange = 30f;
 
     [Header("References")]
     [SerializeField] Animator animator;
@@ -52,6 +53,7 @@ public class EnemyAI : MonoBehaviour
     float nextThinkTime;
     float stunEndTime;
     bool isDead;
+    bool isAggro;
 
     public int Threat => threat;
     public float HealthPercent => currentHealth / maxHealth;
@@ -74,7 +76,10 @@ public class EnemyAI : MonoBehaviour
     {
         bool active = target && !isDead && !IsStunned;
 
-        if (active)
+        if (active && !isAggro)
+            isAggro = Vector3.Distance(transform.position, target.transform.position) <= aggroRange;
+
+        if (active && isAggro)
             Tick();
     }
 
@@ -117,6 +122,7 @@ public class EnemyAI : MonoBehaviour
 
     public bool TakeDamage(float damage, float stunTime, AttackDirection attackDirection, Vector3 hitPoint)
     {
+        isAggro = true;
         bool killed = false;
 
         if (!isDead)
