@@ -2906,7 +2906,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1752116033}
@@ -3841,13 +3841,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 648650338}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.2916308, y: -0.16181709, z: 0.91125596, w: 0.24161804}
-  m_LocalPosition: {x: 0.09000386, y: -0.34580016, z: 0.085243225}
+  m_LocalRotation: {x: 0.15438382, y: -0.19560535, z: 0.9442466, w: 0.21518037}
+  m_LocalPosition: {x: 0.195, y: -0.34580016, z: 0.037}
   m_LocalScale: {x: 0.10000001, y: 0.099999994, z: 0.5723327}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1721652570}
-  m_LocalEulerAnglesHint: {x: 25.839, y: 30.242, z: 157.393}
+  m_LocalEulerAnglesHint: {x: 25.839, y: 13.321, z: 157.393}
 --- !u!23 &648650340
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -4803,7 +4803,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &800590611
 Transform:
   m_ObjectHideFlags: 0
@@ -4814,7 +4814,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1261342191}
@@ -4937,7 +4937,7 @@ MonoBehaviour:
   attackAnimation: {fileID: 1721652571}
   hitSpot: {fileID: 1161761684}
   ringInventory: {fileID: 1761147703}
-  blockPosition: {x: 0, y: -0.6, z: 0}
+  blockPosition: {x: 0, y: -1.3, z: 0}
   blockRotation: {x: 0, y: 0, z: 90}
   blockLerpSpeed: 12
   attackParticles: {fileID: 0}
@@ -10651,7 +10651,7 @@ Transform:
   m_GameObject: {fileID: 1161761683}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.03, y: -0.42, z: 0.816}
+  m_LocalPosition: {x: 0.03, y: -0.42, z: 0.465}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -18853,13 +18853,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2146195988}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.31790796, y: -0.05404156, z: 0.92393273, w: 0.2058213}
-  m_LocalPosition: {x: 0.275, y: -0.49, z: 0.384}
+  m_LocalRotation: {x: 0.17850988, y: -0.08373595, z: 0.9606515, w: 0.19563024}
+  m_LocalPosition: {x: 0.28503108, y: -0.49, z: 0.37666893}
   m_LocalScale: {x: 0.09999998, y: 0.1, z: 0.23431286}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1721652570}
-  m_LocalEulerAnglesHint: {x: 13.34, y: 35.512, z: 159.172}
+  m_LocalEulerAnglesHint: {x: 13.34, y: 18.591, z: 159.172}
 --- !u!23 &2146195990
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -20099,7 +20099,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!1 &857645148316135534
 GameObject:
   m_ObjectHideFlags: 0
@@ -21381,7 +21381,7 @@ MonoBehaviour:
   ringInventory: {fileID: 1761147703}
   blockPosition: {x: 0, y: -1.2, z: 0}
   blockRotation: {x: 0, y: 0, z: 90}
-  blockLerpSpeed: 12
+  blockLerpSpeed: 20
   attackParticles: {fileID: 0}
 --- !u!23 &1706476644382212149
 MeshRenderer:
@@ -33608,7 +33608,7 @@ Transform:
   m_GameObject: {fileID: 4433452347148194558}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.03, y: -0.42, z: 0.816}
+  m_LocalPosition: {x: 0.03, y: -0.42, z: 0.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
