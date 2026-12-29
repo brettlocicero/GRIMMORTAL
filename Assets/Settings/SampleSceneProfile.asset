@@ -137,7 +137,7 @@ MonoBehaviour:
     m_Value: 0.05
   fogDensity:
     m_OverrideState: 1
-    m_Value: 2
+    m_Value: 4
   anisotropy:
     m_OverrideState: 0
     m_Value: 0.2
@@ -161,7 +161,7 @@ MonoBehaviour:
     m_Value: 0
   attenuationBoundarySize:
     m_OverrideState: 1
-    m_Value: 50
+    m_Value: 20
   litColor:
     m_OverrideState: 0
     m_Value: {r: 1, g: 1, b: 1, a: 1}

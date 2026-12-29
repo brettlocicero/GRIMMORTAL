@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RegionSO
   regionName: Ruins
   rooms:
-  - {fileID: 8377409092705893312, guid: 1ea9099d691fd4f41b4d51f882e5b36e, type: 3}
-  - {fileID: 6406660632918336770, guid: 1391f759a93cc3b4290ccad805d9cdce, type: 3}
+  - {fileID: 555398247550000811, guid: 6db18bb2ca5447740b1d9a335b88f604, type: 3}
+  - {fileID: 3877795938723089195, guid: 94b3a7483b6c3d943bd507b1ae1a41bc, type: 3}
+  - {fileID: 5567780642305401263, guid: 04b97f1265d44674490b926a7d09d900, type: 3}
   roomCount: 5
   skybox: {fileID: 2100000, guid: b83849c4866e093419a13d4e9a89c1c7, type: 2}
   ambientSkyColor: {r: 0.58431375, g: 0.58431375, b: 0.58431375, a: 1}
