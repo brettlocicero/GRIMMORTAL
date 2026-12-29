@@ -2717,7 +2717,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8040350465588965726}
-  - component: {fileID: 4800231279690729744}
   - component: {fileID: 5655514133012135411}
   - component: {fileID: 4125142270826477509}
   m_Layer: 10
@@ -2749,22 +2748,6 @@ Transform:
   - {fileID: 1097735123823533500}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4800231279690729744
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4538754773058267337}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5649034b2b71fb341b3350bc6b7ae389, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RoomShrine
-  room: {fileID: 0}
-  delayTime: 4
-  chargeParticles: {fileID: 9051970715724133295}
-  activateAnimator: {fileID: 4125142270826477509}
 --- !u!65 &5655514133012135411
 BoxCollider:
   m_ObjectHideFlags: 0
