@@ -6,6 +6,7 @@ public class RegionSO : ScriptableObject
     [SerializeField] string regionName;
 
     [Header("")]
+    [SerializeField] RoomObject entranceRoom;
     [SerializeField] RoomObject[] rooms;
     [SerializeField] int roomCount = 5;
 
@@ -26,7 +27,10 @@ public class RegionSO : ScriptableObject
 
         for (int i = 0; i < roomCount; i++)
         {
-            spot = Spawn(rooms[Random.Range(0, rooms.Length)], spot, region.transform);
+            if (i == 0) 
+                spot = Spawn(entranceRoom, spot, region.transform);
+            else 
+                spot = Spawn(rooms[Random.Range(0, rooms.Length)], spot, region.transform);
         }
 
         return region;

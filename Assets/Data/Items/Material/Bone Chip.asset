@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 28dc7d3a5726d7145a74c7ab5c91a1c8, type: 3}
-  m_Name: Bone Dust
+  m_Name: Bone Chip
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
-  itemName: Bone Dust
-  description: What remains when flesh fades and even death begins to crumble.
-  icon: {fileID: 21300000, guid: d3aec31b1d6b30b4a96c617adfab4d61, type: 3}
+  itemName: Bone Chip
+  description: 'Has a strange smell. '
+  icon: {fileID: 21300000, guid: d88a43f671b1a78498dc6e7583751546, type: 3}
   maxStack: 999999
