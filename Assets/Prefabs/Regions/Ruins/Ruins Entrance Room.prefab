@@ -265,6 +265,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2383685985507434410}
   - component: {fileID: 7610998207199811494}
+  - component: {fileID: 8816204668301340078}
   m_Layer: 0
   m_Name: Ruins Entrance Room
   m_TagString: Untagged
@@ -302,4 +303,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6045a3ea7fb82694294e717872ff21a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomObject
-  connector: {fileID: 4853022629829878580}
+  connectors:
+  - {fileID: 4853022629829878580}
+  bounds: {fileID: 8816204668301340078}
+--- !u!65 &8816204668301340078
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8636508306860457961}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 25, y: 100, z: 30}
+  m_Center: {x: 0, y: 0, z: 4}

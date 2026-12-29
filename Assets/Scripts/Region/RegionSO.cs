@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "RegionSO", menuName = "Scriptable Objects/RegionSO")]
@@ -5,7 +7,7 @@ public class RegionSO : ScriptableObject
 {
     [SerializeField] string regionName;
 
-    [Header("")]
+    [Header("Rooms")]
     [SerializeField] RoomObject entranceRoom;
     [SerializeField] RoomObject[] rooms;
     [SerializeField] int roomCount = 5;
@@ -23,22 +25,31 @@ public class RegionSO : ScriptableObject
     public GameObject SpawnRegion()
     {
         GameObject region = new(regionName);
-        Transform spot = region.transform;
+        List<Transform> openSpots = new();
+        List<Transform> deadEnds = new();
 
-        for (int i = 0; i < roomCount; i++)
+        Spawn(entranceRoom, region.transform, region.transform, openSpots);
+
+        while (region.transform.childCount < roomCount && openSpots.Count > 0)
         {
-            if (i == 0) 
-                spot = Spawn(entranceRoom, spot, region.transform);
-            else 
-                spot = Spawn(rooms[Random.Range(0, rooms.Length)], spot, region.transform);
+            Transform spot = openSpots[Random.Range(0, openSpots.Count)];
+            openSpots.Remove(spot);
+
+            RoomObject[] fitting = rooms.Where(room => room.Fits(spot)).ToArray();
+
+            if (fitting.Length > 0)
+                Spawn(fitting[Random.Range(0, fitting.Length)], spot, region.transform, openSpots);
+            else
+                deadEnds.Add(spot);
         }
 
         return region;
     }
 
-    Transform Spawn(RoomObject prefab, Transform spot, Transform parent)
+    void Spawn(RoomObject prefab, Transform spot, Transform parent, List<Transform> openSpots)
     {
-        return Instantiate(prefab, spot.position, spot.rotation, parent).Connector;
+        RoomObject room = Instantiate(prefab, spot.position, spot.rotation, parent);
+        openSpots.AddRange(room.Connectors);
     }
 
     public void SetRegionAmbience()

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4110975074706114965}
   m_Layer: 0
-  m_Name: Connector
+  m_Name: North Connector
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -24,13 +24,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1214513938549115837}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.27726516, z: -0, w: 0.96079344}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 44.83657, y: 0, z: 290.10742}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2119610731618705592}
-  m_LocalEulerAnglesHint: {x: 0, y: 32.194, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3588978331779653506
 GameObject:
   m_ObjectHideFlags: 0
@@ -41,6 +41,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2119610731618705592}
   - component: {fileID: 3877795938723089195}
+  - component: {fileID: 8268088032480600379}
   m_Layer: 0
   m_Name: Ruins Room 2 Blockout
   m_TagString: Untagged
@@ -89,7 +90,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6045a3ea7fb82694294e717872ff21a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomObject
-  connector: {fileID: 4110975074706114965}
+  connectors:
+  - {fileID: 4110975074706114965}
+  bounds: {fileID: 8268088032480600379}
+--- !u!65 &8268088032480600379
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3588978331779653506}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 150, y: 200, z: 240}
+  m_Center: {x: 20.69, y: 0, z: 138.6}
 --- !u!1 &4848338102267172097
 GameObject:
   m_ObjectHideFlags: 0
@@ -888,7 +912,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7896877663499398592, guid: 68c1660dcab3c4d4fbe160bf7f84ec76, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 65
+      value: 75.7
       objectReference: {fileID: 0}
     - target: {fileID: 7896877663499398592, guid: 68c1660dcab3c4d4fbe160bf7f84ec76, type: 3}
       propertyPath: m_LocalPosition.y
@@ -896,7 +920,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7896877663499398592, guid: 68c1660dcab3c4d4fbe160bf7f84ec76, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 108.1
+      value: 129.5
       objectReference: {fileID: 0}
     - target: {fileID: 7896877663499398592, guid: 68c1660dcab3c4d4fbe160bf7f84ec76, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1020,7 +1044,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1982985453189749329, guid: 63f9bc974872b614a9b34473dc6c5c84, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -68.9
+      value: -70.2
       objectReference: {fileID: 0}
     - target: {fileID: 1982985453189749329, guid: 63f9bc974872b614a9b34473dc6c5c84, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1028,7 +1052,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1982985453189749329, guid: 63f9bc974872b614a9b34473dc6c5c84, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 103.5
+      value: 129.1
       objectReference: {fileID: 0}
     - target: {fileID: 1982985453189749329, guid: 63f9bc974872b614a9b34473dc6c5c84, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1094,7 +1118,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1982985453189749329, guid: 63f9bc974872b614a9b34473dc6c5c84, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 103.8
+      value: 119
       objectReference: {fileID: 0}
     - target: {fileID: 1982985453189749329, guid: 63f9bc974872b614a9b34473dc6c5c84, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1102,7 +1126,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1982985453189749329, guid: 63f9bc974872b614a9b34473dc6c5c84, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 190.4
+      value: 208.3
       objectReference: {fileID: 0}
     - target: {fileID: 1982985453189749329, guid: 63f9bc974872b614a9b34473dc6c5c84, type: 3}
       propertyPath: m_LocalRotation.w

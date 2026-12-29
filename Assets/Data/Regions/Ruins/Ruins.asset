@@ -18,9 +18,10 @@ MonoBehaviour:
   - {fileID: 555398247550000811, guid: 6db18bb2ca5447740b1d9a335b88f604, type: 3}
   - {fileID: 3877795938723089195, guid: 94b3a7483b6c3d943bd507b1ae1a41bc, type: 3}
   - {fileID: 5567780642305401263, guid: 04b97f1265d44674490b926a7d09d900, type: 3}
-  roomCount: 5
+  doorCap: {fileID: 0}
+  roomCount: 10
   skybox: {fileID: 2100000, guid: b83849c4866e093419a13d4e9a89c1c7, type: 2}
-  ambientSkyColor: {r: 0.38431373, g: 0.49803922, b: 0.5764706, a: 1}
+  ambientSkyColor: {r: 0.47058824, g: 0.47058824, b: 0.47058824, a: 1}
   fogColor: {r: 0, g: 0, b: 0, a: 1}
   sunColor: {r: 0.6901961, g: 0.6901961, b: 0.6901961, a: 1}
   regionAmbience: {fileID: 8300000, guid: e823b14a8f088ad4eae99b27b09a70f9, type: 3}
