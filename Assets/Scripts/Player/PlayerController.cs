@@ -54,6 +54,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float sprintFovIncrease = 10f;
     [SerializeField] float fovSmoothSpeed = 8f;
 
+    [Header("Attack Impact")]
+    [SerializeField] float impactRecoverySpeed = 2f;
+
     CharacterController controller;
 
     Vector2 moveInput;
@@ -81,6 +84,7 @@ public class PlayerController : MonoBehaviour
 
     float defaultFov;
 
+    public float MovementImpact { get; set; }
     public bool SensitivityLocked { get; set; }
     public bool MovementLocked { get; set; }
     public bool IsSprinting => isSprinting;
@@ -98,6 +102,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        MovementImpact = Mathf.MoveTowards(MovementImpact, 0f, impactRecoverySpeed * Time.deltaTime);
         dashCooldownTimer -= Time.deltaTime;
 
         ReadInput();
@@ -215,7 +220,7 @@ public class PlayerController : MonoBehaviour
         if (grounded)
             verticalVelocity = -groundStickVelocity;
 
-        float speed = isSprinting ? sprintSpeed : moveSpeed;
+        float speed = (isSprinting ? sprintSpeed : moveSpeed) * (1f - MovementImpact);
         Vector3 inputVelocity = (transform.right * moveInput.x + transform.forward * moveInput.y) * speed;
         
         // Grounded follows input directly, airborne keeps momentum and only drifts toward input
@@ -299,8 +304,9 @@ public class PlayerController : MonoBehaviour
 
     void Look()
     {
-        float mouseX = lookInput.x * mouseSensitivity;
-        float mouseY = lookInput.y * mouseSensitivity;
+        float sensitivity = mouseSensitivity * (1f - MovementImpact);
+        float mouseX = lookInput.x * sensitivity;
+        float mouseY = lookInput.y * sensitivity;
 
         cameraPitch = Mathf.Clamp(cameraPitch - mouseY, -90f, 90f);
 

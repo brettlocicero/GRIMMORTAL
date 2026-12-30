@@ -26,6 +26,7 @@ MonoBehaviour:
     attackDelay: 0.4
     damage: 10
     stunTime: 0.1
+    movementImpact: 0.5
     camShakeIntensity: 3
     camShakeDuration: 0.5
     maxChargeTime: 0.5
@@ -41,6 +42,7 @@ MonoBehaviour:
     attackDelay: 0.4
     damage: 10
     stunTime: 0.1
+    movementImpact: 0.5
     camShakeIntensity: 3
     camShakeDuration: 0.5
     maxChargeTime: 0.5
@@ -56,6 +58,7 @@ MonoBehaviour:
     attackDelay: 0.36
     damage: 20
     stunTime: 0.5
+    movementImpact: 0.5
     camShakeIntensity: 5
     camShakeDuration: 0.5
     maxChargeTime: 0.5

@@ -131,6 +131,8 @@ public class WeaponObject : ItemObject
         comboIndex = ++comboIndex % weapon.attacks.Length;
 
         yield return WindupWorker(attack);
+        
+        playerController.MovementImpact = attack.movementImpact;
 
         float chargePercent = attack.maxChargeTime > 0f ? chargeTime / attack.maxChargeTime : 0f;
         bool isHeavyAttack = chargePercent >= attack.projectileChargeThreshold;
@@ -174,6 +176,8 @@ public class WeaponObject : ItemObject
                 state.speed = 1f;
             }
 
+            float windup = Mathf.InverseLerp(0f, attack.attackDelay, state.time);
+            playerController.MovementImpact = Mathf.Max(playerController.MovementImpact, attack.movementImpact * windup);
             yield return null;
         }
 
