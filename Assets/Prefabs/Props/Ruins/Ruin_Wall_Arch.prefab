@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5654036190777925197}
   - component: {fileID: 607952412462799237}
   - component: {fileID: 8570458765741469043}
+  - component: {fileID: 1853204813423301941}
   m_Layer: 0
   m_Name: Ruin_Wall_Arch
   m_TagString: Untagged
@@ -113,3 +114,19 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -7079098245834745882, guid: 3a6bac19890bd0146b181cff0fb31490, type: 3}
+--- !u!208 &1853204813423301941
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2267233383415786044}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 24.000002, y: 25.561, z: 4.94}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 22.361002, z: -0.018000001}
+  m_TimeToStationary: 0.5

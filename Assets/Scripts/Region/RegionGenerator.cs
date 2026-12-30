@@ -1,6 +1,8 @@
 using System.Collections;
+using Unity.AI.Navigation;
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
+using UnityEngine.AI;
 
 [NoAutoStaticsCleanup]
 public class RegionGenerator : MonoBehaviour
@@ -10,6 +12,9 @@ public class RegionGenerator : MonoBehaviour
     [SerializeField] Animator playerTransitionAnimator;
     [SerializeField] GameObject hubObjects;
     [SerializeField] RegionSO hubRegion;
+
+    [Header("Navigation")]
+    [SerializeField] LayerMask navMeshMask;
 
     GameObject regionObject;
     AudioSource audioSource;
@@ -44,7 +49,17 @@ public class RegionGenerator : MonoBehaviour
 
         Random.InitState(seed);
         regionObject = region.SpawnRegion();
+        BuildNavMesh();
         region.SetRegionAmbience();
+    }
+
+    void BuildNavMesh()
+    {
+        NavMeshSurface surface = regionObject.AddComponent<NavMeshSurface>();
+        surface.collectObjects = CollectObjects.Children;
+        surface.useGeometry = NavMeshCollectGeometry.PhysicsColliders;
+        surface.layerMask = navMeshMask;
+        surface.BuildNavMesh();
     }
 
     public void ReturnToHub()

@@ -8157,6 +8157,9 @@ MonoBehaviour:
   playerTransitionAnimator: {fileID: 2265449290646916190}
   hubObjects: {fileID: 238544259}
   hubRegion: {fileID: 11400000, guid: 1000697888661ed4aab3203d5c2a0ba5, type: 2}
+  navMeshMask:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!82 &911830138
 AudioSource:
   m_ObjectHideFlags: 0

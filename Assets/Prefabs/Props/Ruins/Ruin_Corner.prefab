@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2307376812241965665}
   - component: {fileID: 3147174287828986301}
   - component: {fileID: 3157918179343320603}
+  - component: {fileID: -6223383542266181133}
   m_Layer: 0
   m_Name: Ruin_Corner
   m_TagString: Untagged
@@ -113,3 +114,19 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -8022530480729051425, guid: 3a6bac19890bd0146b181cff0fb31490, type: 3}
+--- !u!208 &-6223383542266181133
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7994600585501173475}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 14.456, y: 24.947, z: 14.495001}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: -9.544001, y: 21.747002, z: -9.505}
+  m_TimeToStationary: 0.5

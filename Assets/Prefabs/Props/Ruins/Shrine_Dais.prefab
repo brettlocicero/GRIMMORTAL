@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8369042058940541072}
   - component: {fileID: 1467455282571806077}
   - component: {fileID: 3133171346653155242}
+  - component: {fileID: -3535811173721669482}
   m_Layer: 0
   m_Name: Shrine_Dais
   m_TagString: Untagged
@@ -113,3 +114,19 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 1274002540810437296, guid: 3a6bac19890bd0146b181cff0fb31490, type: 3}
+--- !u!208 &-3535811173721669482
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3326056784276790441}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 76.453, y: 9.955001, z: 74.285}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.60300004, y: 3.41, z: -0.24700001}
+  m_TimeToStationary: 0.5

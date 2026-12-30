@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5133449922684565683}
   - component: {fileID: 4393080461268665658}
   - component: {fileID: 4745453058825916354}
+  - component: {fileID: -5815236414460665241}
   m_Layer: 0
   m_Name: BellTower_Stone
   m_TagString: Untagged
@@ -113,3 +114,19 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -6351466649099943877, guid: 3a6bac19890bd0146b181cff0fb31490, type: 3}
+--- !u!208 &-5815236414460665241
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2979528159207041109}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 25.12, y: 81.93201, z: 26.400002}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 78.43, z: 0}
+  m_TimeToStationary: 0.5

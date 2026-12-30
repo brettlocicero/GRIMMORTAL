@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5660436715612404497}
   - component: {fileID: 875040217128836889}
   - component: {fileID: 6575454603928384021}
+  - component: {fileID: -5401128673231218171}
   m_Layer: 0
   m_Name: Ruin_Column_Half
   m_TagString: Untagged
@@ -113,3 +114,19 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 7753301853433073299, guid: 3a6bac19890bd0146b181cff0fb31490, type: 3}
+--- !u!208 &-5401128673231218171
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5860333371294026951}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 8.555, y: 17.210001, z: 8.601001}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.024, y: 14.01, z: -0.006}
+  m_TimeToStationary: 0.5

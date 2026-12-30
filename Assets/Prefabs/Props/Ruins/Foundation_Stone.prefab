@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2624294138089098801}
   - component: {fileID: 4398105122088968792}
   - component: {fileID: 1155557784931047640}
+  - component: {fileID: -804877048735416388}
   m_Layer: 0
   m_Name: Foundation_Stone
   m_TagString: Untagged
@@ -113,3 +114,19 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 7356487130712519716, guid: 3a6bac19890bd0146b181cff0fb31490, type: 3}
+--- !u!208 &-804877048735416388
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8108851020676947527}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 20, y: 2, z: 20}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: -1.2, z: 0}
+  m_TimeToStationary: 0.5
