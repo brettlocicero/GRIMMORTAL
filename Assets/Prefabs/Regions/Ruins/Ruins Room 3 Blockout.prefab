@@ -125,7 +125,7 @@ GameObject:
   - component: {fileID: 4991446850177465689}
   - component: {fileID: 746556876330687509}
   - component: {fileID: 7352818770703464218}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -350,7 +350,7 @@ GameObject:
   - component: {fileID: 2062460392770619957}
   - component: {fileID: 7694919499206745326}
   - component: {fileID: 4264568789995391370}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -606,7 +606,7 @@ GameObject:
   - component: {fileID: 5553344342393715766}
   - component: {fileID: 2637386490928409965}
   - component: {fileID: 8786039859786721140}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1095,7 +1095,7 @@ GameObject:
   - component: {fileID: 354990212731833125}
   - component: {fileID: 5831035968093153923}
   - component: {fileID: 8312216061128480538}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (8)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1359,6 +1359,7 @@ Transform:
   - {fileID: 3010990941464152790}
   - {fileID: 6438627279615269103}
   - {fileID: 5959344817957556556}
+  - {fileID: 8959506878933656136}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5567780642305401263
@@ -1554,7 +1555,7 @@ GameObject:
   - component: {fileID: 534205465384043165}
   - component: {fileID: 2610198463334896433}
   - component: {fileID: 67847021099969832}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1779,7 +1780,7 @@ GameObject:
   - component: {fileID: 4746335086260304873}
   - component: {fileID: 5286438815892546172}
   - component: {fileID: 1658796720288075822}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2268,7 +2269,7 @@ GameObject:
   - component: {fileID: 8573843881131929258}
   - component: {fileID: 5796728107658488410}
   - component: {fileID: 8188907098957546558}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2493,7 +2494,7 @@ GameObject:
   - component: {fileID: 7384511940058787533}
   - component: {fileID: 5215775789897546528}
   - component: {fileID: 7987722933001158527}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2718,7 +2719,7 @@ GameObject:
   - component: {fileID: 4836366015158476836}
   - component: {fileID: 2746499412374613307}
   - component: {fileID: 5228326412566605278}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3251,4 +3252,70 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 5823770518495403887, guid: e3aafb32f2f386a4da38fd68490fed32, type: 3}
   m_PrefabInstance: {fileID: 5150349288389818331}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5588905265237433171
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8476894517929570873}
+    m_Modifications:
+    - target: {fileID: 3591998605328382235, guid: a42142ea007ad7540b7f6fa0f4b6f729, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -8.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3591998605328382235, guid: a42142ea007ad7540b7f6fa0f4b6f729, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.18
+      objectReference: {fileID: 0}
+    - target: {fileID: 3591998605328382235, guid: a42142ea007ad7540b7f6fa0f4b6f729, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 121.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 3591998605328382235, guid: a42142ea007ad7540b7f6fa0f4b6f729, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3591998605328382235, guid: a42142ea007ad7540b7f6fa0f4b6f729, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3591998605328382235, guid: a42142ea007ad7540b7f6fa0f4b6f729, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3591998605328382235, guid: a42142ea007ad7540b7f6fa0f4b6f729, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3591998605328382235, guid: a42142ea007ad7540b7f6fa0f4b6f729, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3591998605328382235, guid: a42142ea007ad7540b7f6fa0f4b6f729, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 3591998605328382235, guid: a42142ea007ad7540b7f6fa0f4b6f729, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7704242481466477275, guid: a42142ea007ad7540b7f6fa0f4b6f729, type: 3}
+      propertyPath: m_Name
+      value: Room Start Shrine (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8476312067054811863, guid: a42142ea007ad7540b7f6fa0f4b6f729, type: 3}
+      propertyPath: spawnRadius
+      value: 66.3
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a42142ea007ad7540b7f6fa0f4b6f729, type: 3}
+--- !u!4 &8959506878933656136 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3591998605328382235, guid: a42142ea007ad7540b7f6fa0f4b6f729, type: 3}
+  m_PrefabInstance: {fileID: 5588905265237433171}
   m_PrefabAsset: {fileID: 0}
