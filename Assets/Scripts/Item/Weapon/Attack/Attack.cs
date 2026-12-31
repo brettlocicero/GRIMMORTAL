@@ -15,6 +15,7 @@ public class Attack
     public float damage = 10f;
     public float stunTime = 1f;
     [Range(0f, 1f)] public float movementImpact = 0.5f;
+    [Range(0f, 1f)] public float sensitivityImpact = 0f;
     public float camShakeIntensity = 3f;
     public float camShakeDuration = 0.2f;
 

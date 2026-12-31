@@ -23,10 +23,11 @@ MonoBehaviour:
     projectile: {fileID: 0}
     projectileForce: 200
     useHitbox: 1
-    attackDelay: 0.4
+    attackDelay: 0.36666667
     damage: 10
     stunTime: 0.1
     movementImpact: 0.5
+    sensitivityImpact: 1
     camShakeIntensity: 3
     camShakeDuration: 0.5
     maxChargeTime: 0.5
@@ -39,27 +40,12 @@ MonoBehaviour:
     projectile: {fileID: 0}
     projectileForce: 200
     useHitbox: 1
-    attackDelay: 0.4
+    attackDelay: 0.3666667
     damage: 10
     stunTime: 0.1
     movementImpact: 0.5
+    sensitivityImpact: 1
     camShakeIntensity: 3
-    camShakeDuration: 0.5
-    maxChargeTime: 0.5
-    chargeSpeed: 0.3
-    chargeDamageMultiplier: 2
-    projectileChargeThreshold: 0.7
-  - attackName: Top Swing
-    animationClip: {fileID: 7400000, guid: 312e608c9b80bd241800087cc4ddc6a1, type: 2}
-    direction: 3
-    projectile: {fileID: 0}
-    projectileForce: 200
-    useHitbox: 1
-    attackDelay: 0.36
-    damage: 20
-    stunTime: 0.5
-    movementImpact: 0.5
-    camShakeIntensity: 5
     camShakeDuration: 0.5
     maxChargeTime: 0.5
     chargeSpeed: 0.3

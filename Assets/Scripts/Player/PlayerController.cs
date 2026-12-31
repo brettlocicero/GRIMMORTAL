@@ -84,7 +84,10 @@ public class PlayerController : MonoBehaviour
 
     float defaultFov;
 
-    public float MovementImpact { get; set; }
+    float movementImpact;
+    float sensitivityImpact;
+
+
     public bool SensitivityLocked { get; set; }
     public bool MovementLocked { get; set; }
     public bool IsSprinting => isSprinting;
@@ -102,7 +105,10 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        MovementImpact = Mathf.MoveTowards(MovementImpact, 0f, impactRecoverySpeed * Time.deltaTime);
+        float recovery = impactRecoverySpeed * Time.deltaTime;
+        movementImpact = Mathf.MoveTowards(movementImpact, 0f, recovery);
+        sensitivityImpact = Mathf.MoveTowards(sensitivityImpact, 0f, recovery);
+
         dashCooldownTimer -= Time.deltaTime;
 
         ReadInput();
@@ -220,7 +226,7 @@ public class PlayerController : MonoBehaviour
         if (grounded)
             verticalVelocity = -groundStickVelocity;
 
-        float speed = (isSprinting ? sprintSpeed : moveSpeed) * (1f - MovementImpact);
+        float speed = (isSprinting ? sprintSpeed : moveSpeed) * (1f - movementImpact);
         Vector3 inputVelocity = (transform.right * moveInput.x + transform.forward * moveInput.y) * speed;
         
         // Grounded follows input directly, airborne keeps momentum and only drifts toward input
@@ -304,7 +310,7 @@ public class PlayerController : MonoBehaviour
 
     void Look()
     {
-        float sensitivity = mouseSensitivity * (1f - MovementImpact);
+        float sensitivity = mouseSensitivity * (1f - sensitivityImpact);
         float mouseX = lookInput.x * sensitivity;
         float mouseY = lookInput.y * sensitivity;
 
@@ -321,5 +327,11 @@ public class PlayerController : MonoBehaviour
         controller.enabled = true;
 
         verticalVelocity = 0f;
+    }
+
+    public void ApplyImpact(float movement, float sensitivity)
+    {
+        movementImpact = Mathf.Max(movementImpact, movement);
+        sensitivityImpact = Mathf.Max(sensitivityImpact, sensitivity);
     }
 }

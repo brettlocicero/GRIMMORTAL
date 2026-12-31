@@ -11,6 +11,7 @@ public class WeaponObject : ItemObject
     [SerializeField] Animation attackAnimation;
     [SerializeField] Transform hitSpot;
     [SerializeField] RingInventory ringInventory;
+    [SerializeField] CanvasGroup crosshairUI;
 
     [Header("Blocking")]
     [SerializeField] Vector3 blockPosition;
@@ -66,6 +67,7 @@ public class WeaponObject : ItemObject
 
         HandleBlocking();
         HandleAttack();
+        HandleCrosshairUI();
     }
 
     void HandleBlocking()
@@ -132,7 +134,7 @@ public class WeaponObject : ItemObject
 
         yield return WindupWorker(attack);
         
-        playerController.MovementImpact = attack.movementImpact;
+        playerController.ApplyImpact(attack.movementImpact, attack.sensitivityImpact);
 
         float chargePercent = attack.maxChargeTime > 0f ? chargeTime / attack.maxChargeTime : 0f;
         bool isHeavyAttack = chargePercent >= attack.projectileChargeThreshold;
@@ -177,7 +179,7 @@ public class WeaponObject : ItemObject
             }
 
             float windup = Mathf.InverseLerp(0f, attack.attackDelay, state.time);
-            playerController.MovementImpact = Mathf.Max(playerController.MovementImpact, attack.movementImpact * windup);
+            playerController.ApplyImpact(attack.movementImpact * windup, attack.sensitivityImpact * windup);
             yield return null;
         }
 
@@ -245,5 +247,10 @@ public class WeaponObject : ItemObject
     {
         audioSource.pitch = Random.Range(weapon.attackSoundPitchRange.x, weapon.attackSoundPitchRange.y);
         audioSource.PlayOneShot(isHeavyAttack ? weapon.heavyAttackSound : weapon.attackSound);
+    }
+
+    void HandleCrosshairUI()
+    {
+        crosshairUI.alpha = !isBlocking && !playerController.IsSprinting ? 1f : 0f;
     }
 }
