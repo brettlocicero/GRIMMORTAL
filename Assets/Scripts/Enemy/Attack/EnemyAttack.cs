@@ -10,13 +10,15 @@ public abstract class EnemyAttack : MonoBehaviour
     [SerializeField] AudioSource audioSource;
     [SerializeField] AudioClip attackSound;
 
-    protected float nextAttackTime;
+    public float nextAttackTime;
 
     public float Range => range;
     public float MinRange => minRange;
+    public float Cooldown => cooldown;
     public bool AttacksWhileMoving => attacksWhileMoving;
     public bool IsAttacking { get; protected set; }
     public bool IsReady => Time.time >= nextAttackTime;
+    public virtual bool ChaseWhileOnCooldown => false;
 
     public abstract void Execute(PlayerState target);
     public abstract void Cancel();

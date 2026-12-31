@@ -1543,7 +1543,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3591998605328382235, guid: a42142ea007ad7540b7f6fa0f4b6f729, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -5
+      value: -52.1
       objectReference: {fileID: 0}
     - target: {fileID: 3591998605328382235, guid: a42142ea007ad7540b7f6fa0f4b6f729, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1551,7 +1551,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3591998605328382235, guid: a42142ea007ad7540b7f6fa0f4b6f729, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 81.4
+      value: 71.7
       objectReference: {fileID: 0}
     - target: {fileID: 3591998605328382235, guid: a42142ea007ad7540b7f6fa0f4b6f729, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1587,7 +1587,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8476312067054811863, guid: a42142ea007ad7540b7f6fa0f4b6f729, type: 3}
       propertyPath: spawnRadius
-      value: 50.58
+      value: 26.8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

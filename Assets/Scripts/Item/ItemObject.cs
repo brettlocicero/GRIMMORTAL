@@ -56,7 +56,7 @@ public class ItemObject : MonoBehaviour
             targetMovement = 0f;
 
         currentMovement = Mathf.SmoothDamp(currentMovement, targetMovement, ref movementVelocity, 0.1f);
-        movementAnimator.SetFloat("Movement", currentMovement);
+        movementAnimator.SetFloat("Movement", currentMovement, 0.15f, Time.deltaTime);
     }
 
     void HandleItemPositionAndRotation()

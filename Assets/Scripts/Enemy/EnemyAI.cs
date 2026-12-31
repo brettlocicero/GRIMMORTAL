@@ -92,6 +92,7 @@ public class EnemyAI : MonoBehaviour
         }
 
         movement.Face(target.transform.position);
+        animator.SetFloat("Speed", movement.IsMoving ? 1f : 0f, 0.15f, Time.deltaTime);
     }
 
     void Think()
@@ -102,22 +103,38 @@ public class EnemyAI : MonoBehaviour
         bool tooClose = distance < attack.MinRange;
         bool tooFar = distance > attack.Range;
 
-        if (tooClose)
-            movement.MoveAwayFrom(targetPosition);
-
-        else if (tooFar)
-            movement.MoveTo(targetPosition);
-
-        else if (attack.AttacksWhileMoving)
-            movement.Strafe(targetPosition);
-
-        else
-            movement.Stop();
-
         bool canAttackHere = !tooFar && (attack.AttacksWhileMoving || !tooClose);
 
         if (canAttackHere && attack.IsReady)
+        {
             attack.Execute(target);
+            return;
+        }
+
+        if (canAttackHere && attack.ChaseWhileOnCooldown)
+        {
+            movement.MoveTo(targetPosition);
+        }
+
+        else if (tooClose)
+        {
+            movement.MoveAwayFrom(targetPosition);
+        }
+
+        else if (tooFar)
+        {
+            movement.MoveTo(targetPosition);
+        }
+
+        else if (attack.AttacksWhileMoving)
+        {
+            movement.Strafe(targetPosition);
+        }
+
+        else
+        {
+            movement.Stop();
+        }
     }
 
     public bool TakeDamage(float damage, float stunTime, AttackDirection attackDirection, Vector3 hitPoint)
@@ -155,6 +172,7 @@ public class EnemyAI : MonoBehaviour
         attack.Cancel();
         movement.Stop();
         stunEndTime = Time.time + duration;
+        attack.nextAttackTime = Time.time + attack.Cooldown;
 
         PlayHitAnimation(attackDirection, duration);
     }
@@ -167,7 +185,6 @@ public class EnemyAI : MonoBehaviour
     void PlayHitAnimation(AttackDirection attackDirection, float duration)
     {
         animator.ResetTrigger("Attack");
-        animator.SetFloat("HitSpeed", hitAnimationLength / duration);
 
         switch (attackDirection)
         {

@@ -28,6 +28,8 @@ public class RigidbodyEnemyMovement : EnemyMovement
     const RigidbodyConstraints RotationLock = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
     const RigidbodyConstraints Anchored = RotationLock | RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionZ;
 
+    public override bool IsMoving => rb.linearVelocity.sqrMagnitude > 0.01f;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody>();

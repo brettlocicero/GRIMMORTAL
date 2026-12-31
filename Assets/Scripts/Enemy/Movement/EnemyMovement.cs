@@ -7,4 +7,5 @@ public abstract class EnemyMovement : MonoBehaviour
     public abstract void Strafe(Vector3 position);
     public abstract void Stop();
     public abstract void Face(Vector3 position);
+    public abstract bool IsMoving { get; }
 }
